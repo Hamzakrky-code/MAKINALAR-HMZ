@@ -1715,9 +1715,9 @@ const box=$('sbd'),R1=Object.fromEntries(R.map(r=>[r.id,r])),tar=t=>new Date(t).
 const sade=t=>String(t||'').toLocaleLowerCase('tr').replace(/[ıi̇]/g,'i').replace(/ü/g,'u').replace(/ö/g,'o').replace(/ş/g,'s').replace(/ç/g,'c').replace(/ğ/g,'g').replace(/[^a-z0-9 ]/g,' ');
 const DUR=new Set('bir ve veya var yok cok icin gibi ama ile bu su da de mi ne makina makine dk540 540 dk'.split(' ')),kok=t=>sade(t).split(/\s+/).filter(w=>w.length>2&&!DUR.has(w)).map(w=>w.slice(0,5));
 const puan=(q,t)=>{const w=sade(t).split(/\s+/);return q.reduce((n,k)=>n+(w.some(x=>x.startsWith(k)||(x.length>3&&k.startsWith(x)))?1:0),0)};
-let ek='l',fid='',atla=[],sec='',tumu=false,ara='',soru='',ai,ac=null,don='l',bd='f';
+let ek='l',fid='',atla=[],sec='',tumu=false,ara='',soru='',ai,ac=null,don='l',bd='f',yd='';
 // sohbet: ilk mesaj kayıtları da taşır (c), ekranda yalnız yazılan görünür (g)
-let soh=rd('dk540-sohbet',null)||{fid:'',atla:[],m:[]};const sohK=()=>wr('dk540-sohbet',soh),sohY=()=>{soh={fid,atla:[...atla],m:[]};sohK()};
+let soh=rd('dk540-sohbet',null)||{fid:'',atla:[],m:[]};if(soh.m.length&&soh.m[soh.m.length-1].role==='user')soru=soh.m.pop().g;const sohK=()=>wr('dk540-sohbet',soh),sohY=()=>{if(ac)ac.bit();soh={fid,atla:[...atla],m:[]};sohK()};
 const benim=()=>all('arizalar').sort((a,b)=>a.ts<b.ts?1:-1);
 // arıza listesi: raporlar + kullanıcının ekledikleri
 function arizalar(){const L=FL.map(f=>({...f})),o={};for(const e of benim())if(e.yeni&&!e.pasif)o[e.fid]={id:e.fid,t:e.yeni,k:e.yeni,r:[],a:[],ben:1};return[...L,...Object.values(o)]}
@@ -1749,15 +1749,15 @@ b(){const ilk=bd==='s'&&soh.m[0]?soh.m[0].g.slice(0,90):ara,f=bul(fid),a=f&&sec?
  <button class="big pri" data-kay="1">Kaydet</button><button class="big" data-git="l">Kaydetmeden çık</button><p class="res" id="smsg" role="status"></p><p class="nt">Kaydettiğin iş bir dahaki sefere bu arızada daha önce sorulur.</p>`},
 r(){const q=kok(ara),L=R.filter(r=>(tumu||!r.k)&&(!q.length||puan(q,[r.f,r.y,r.s,r.b,r.i,r.p,r.n].join(' '))===q.length)).sort((a,b)=>a.t<b.t?1:-1),B=benim();
  return`<h2>Servis kayıtları</h2><input type="text" id="rq" value="${esc(ara)}" placeholder="Yer, arıza veya iş ara" aria-label="Kayıtlarda ara" autocomplete="off"><label class="cb"><input type="checkbox" id="rt" ${tumu?'checked':''}>Kurulum ve eğitimleri de göster</label><div id="rl">${B.length&&!q.length?`<h3>Senin kayıtların</h3><ul class="skay">${B.map(bkart).join('')}</ul><h3>Raporlardan</h3>`:''}<p class="nt">${L.length} kayıt</p><ul class="skay">${L.map(r=>kart(r)).join('')}</ul></div>`},
-y(){const b=rd('dk540-ai',0);return`${fid?geri('Arızaya dön','f'):''}<h2>Yapay zeka sohbeti</h2>
- ${b?'<p class="ok1">Bağlı. Arızayı yazıp sorabilirsin.</p><button class="big pri" data-git="s">'+(soh.m.length?'Sohbete devam et':'Soru sor')+'</button><button class="big" data-kes="1">Bağlantıyı kapat</button><p class="res" id="smsg" role="status"></p>':`<p>Bir kez bağla, sonra hep uygulamanın içinde konuş. Google’ın Gemini’si cevap verir, ücretsizdir.</p>
+y(){const b=rd('dk540-ai',0);return`${yd?geri('Sohbete dön','s'):fid?geri('Arızaya dön','f'):''}<h2>Yapay zeka sohbeti</h2>
+ ${b?'<p class="ok1">Bağlı. Arızayı yazıp sorabilirsin.</p>'+(yd?'':'<button class="big pri" data-git="s">'+(soh.m.length?'Sohbete devam et':'Soru sor')+'</button>')+'<p class="res" id="smsg" role="status"></p>':`<p>Bir kez bağla, sonra hep uygulamanın içinde konuş. Google’ın Gemini’si cevap verir, ücretsizdir.</p>
  <ol class="how"><li><a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google anahtar sayfasını aç</a> ve Google hesabınla gir.</li><li><b>Create API key</b>’e bas, çıkan anahtarı kopyala.</li><li>Buraya yapıştır, <b>Bağlan</b>’a bas.</li></ol>
  <label class="fi"><span>Anahtar</span><input type="text" id="gk" autocomplete="off" autocapitalize="off" spellcheck="false" style="-webkit-text-security:disc"></label><button class="big pri" data-bag="1">Bağlan</button><p class="res" id="smsg" role="status"></p><button class="big" data-git="${fid?'f':'l'}">Bağlanmadan devam et</button>`}
  <details><summary>Ücret çıkar mı?</summary><p>Google hesabında ödeme bilgisi açmadıkça çıkmaz. Ücretsiz hakkın bir sınırı var: art arda çok sorarsan bir dakika beklemen gerekebilir, günlük hak biterse ertesi gün yenilenir.</p></details>
  <details><summary>Konuyu unutur mu?</summary><p>Aynı sohbette unutmaz. Her mesajda konuşmanın devamı ve servis kayıtları birlikte gider. “Düzeldi, kaydet” ile yazdığın iş sonraki sohbetlere de eklenir.</p></details>
  <details><summary>Neler gönderilir?</summary><p>Yazdıkların ve servis kayıtlarında yapılan işler. Makinayı “Aktif” yaptıysan ölçü ve ayarları da gider. Müşteri adı ve seri no eklenmez. Google, ücretsiz kullanımda gönderilenleri kendi ürünlerini geliştirmek için kullanabilir; soruna müşteri adı yazma.</p></details>
  <details><summary>Anahtarım güvende mi?</summary><p>Yalnız bu telefonda saklanır, Google’dan başka yere gönderilmez. Kimseyle paylaşma, GitHub’a yazma. Arkadaşların kendi anahtarını alsın.</p></details>
- <details><summary>Her dediğine güvenebilir miyim?</summary><p>Hayır, yanılabilir. Sentil ve ofset hesabını ona yaptırma; onu İşlemler hesaplar.</p></details><p class="nt">Sürüm 3</p>`},
+ <details><summary>Her dediğine güvenebilir miyim?</summary><p>Hayır, yanılabilir. Sentil ve ofset hesabını ona yaptırma; onu İşlemler hesaplar.</p></details>${b?'<button class="sg" data-kes="1">Bağlantıyı kapat (anahtarı siler)</button>':''}<p class="nt">Sürüm 4</p>`},
 s(){const f=bul(fid);return`<div class="sbas">${fid?geri('Arızaya dön','f'):'<span></span>'}<button class="sg" data-yeni="1" id="syeni">Yeni sohbet</button></div><h2>Yapay zekaya sor</h2>${O.M()?O.anahtar(1):''}<div id="cl" class="cl" role="log" aria-live="polite"></div><p class="res" id="smsg" role="status"></p>
  <div class="yaz"><div class="two" id="shiz"><button data-hiz="Denedim, düzelmedi.">Denedim, düzelmedi</button><button data-git="b">Düzeldi, kaydet</button></div><div class="ysat"><textarea id="st" rows="2" maxlength="1200" aria-label="Mesajın">${esc(soru)}</textarea><button class="pri" id="sgon"></button></div><div class="sbas"><button class="sg" data-kop="1">Soruyu kopyala</button><button class="sg" data-git="y">Nasıl çalışır?</button></div></div>`}
 };
@@ -1768,7 +1768,9 @@ function sohbet(alt){const e=$('cl');if(!e)return;const f=bul(fid),n=soh.m.lengt
  if(ac){const d=document.createElement('div');d.className='yz';d.id='cy';d.textContent='Kayıtlara bakıyor…';e.append(d)}
  $('sgon').textContent=ac?'Durdur':'Gönder';$('sgon').dataset[ac?'dur':'gon']='1';delete $('sgon').dataset[ac?'gon':'dur'];$('shiz').classList.toggle('hid',!n||!!ac);$('syeni').classList.toggle('hid',!n);$('st').placeholder=n?'Cevabını yaz':'Örnek: 2. kafada kaynak yırtık çıkıyor';if(alt)$('srv').scrollTop=1e6}
 function ciz(top){box.innerHTML=E[ek]();for(const b of $('stb').children){const on=b.dataset.sek===(ek==='r'?'r':ek==='y'||ek==='s'?'y':'l');b.classList.toggle('on',on);on?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current')}if(ek==='l')liste();if(ek==='s'){sohbet(soh.m.length>0);if(soh.m.length)return}if(top!==false)$('srv').scrollTop=0}
-function git(k){if(ac&&k!=='s')ac.bit();if(k==='l'){fid='';atla=[];sec='';if(ek!=='f'&&ek!=='l')ara=''}if(k==='r'||(k==='l'&&ek==='r'))ara='';if(k==='b'&&ek!=='f')sec='';if(k==='b')bd=ek;ek=k;ciz()}
+const izle=()=>{try{history.pushState({ek,fid,atla:[...atla],don,yd},'')}catch(e){}};
+addEventListener('popstate',e=>{const t=e.state;ek=t&&t.ek?t.ek:'l';fid=t&&t.fid||'';atla=t&&t.atla?[...t.atla]:[];don=t&&t.don||'l';yd=t&&t.yd||'';if(ek==='b')ek=fid?'f':'l';if(ek==='s'&&soh.m.length){fid=soh.fid;atla=[...soh.atla]}if(document.body.classList.contains('srv'))ciz()});
+function git(k){if(k==='y')yd=ek==='s'?'s':ek==='y'?yd:'';if(k==='l'){fid='';atla=[];sec='';if(ek!=='f'&&ek!=='l')ara=''}if(k==='r'||(k==='l'&&ek==='r'))ara='';if(k==='b'&&ek!=='f')sec='';if(k==='b')bd=ek;const es=ek;ek=k;if(es!==k||k==='f')izle();ciz()}
 const msg=(t,bad)=>{const e=$('smsg');if(e){e.textContent=t;e.className='res'+(bad?' bad':'');e.scrollIntoView({block:'nearest'})}};
 // ---- soru metni (müşteri adı ve seri no konmaz) ----
 function metin(kisa,ilk){const f=bul(fid),q=(ilk!==undefined?ilk:soh.m.length?soh.m[0].g:$('st')?$('st').value:soru).trim(),tx=[q,f&&f.t].filter(Boolean).join(' '),k=kok(tx),iz=f?new Set(kay(f).map(r=>r.id)):new Set();
@@ -1810,7 +1812,7 @@ async function gemini(msgs,o){const key=rd('dk540-gkey','');if(!key)throw{code:'
 async function baglan(){return rd('dk540-gkey','')?gemini:undefined}
 async function sorSimdi(hazir){if(ac)return;const e=$('st'),f=bul(fid),t=hazir||e.value.trim()||(!soh.m.length&&f?f.t:'');if(!t){msg('Önce mesajını yaz.',1);e.focus();return}
  const S=soh,c=ac=new AbortController;let son='';if(!S.m.length){S.fid=fid;S.atla=[...atla]}const mk=O.aktif()?O.M().id:'',dg=S.m.length&&S.mk!==mk;S.mk=mk;
- S.m.push({role:'user',g:t,c:(dg?(mk?'(Makina bilgisi değişti: artık ilk mesajdaki makina işlemlerini tarihine göre dikkate al.) ':'(Bu soru başka bir makina için: önceki makinanın ölçü ve ayarlarını dikkate alma.) '):'')+t});S.m[0].c=metin(0,S.m[0].g);if(!hazir){e.value='';soru=''}msg('');sohbet(1);
+ S.m.push({role:'user',g:t,c:(dg?(mk?'(Makina bilgisi değişti: artık ilk mesajdaki makina işlemlerini tarihine göre dikkate al.) ':'(Bu soru başka bir makina için: önceki makinanın ölçü ve ayarlarını dikkate alma.) '):'')+t});S.m[0].c=metin(0,S.m[0].g);if(!hazir){e.value='';soru=''}sohK();msg('');sohbet(1);
  const bitir=(h,geriAl)=>{if(ac===c)ac=null;if(son)S.m.push({role:'assistant',c:son});else if(geriAl){S.m.pop();if(!hazir&&S===soh){const y=$('st');if(y&&!y.value)y.value=t;if(!soru)soru=t}}if(S===soh){sohK();if(ek==='s'){const y=$('srv'),alt=y.scrollHeight-y.scrollTop-y.clientHeight<140;sohbet(alt);if(h)msg(h[0],h[1])}}};
  c.bit=()=>{c.bitti=1;c.abort();bitir(['Durduruldu.'],1)};
  const s=await baglan();if(c.bitti)return;if(!s)return bitir(['Önce “Nasıl çalışır?” sayfasından bağlan.',1],1);
@@ -1824,7 +1826,7 @@ const sohAc=()=>{if(ek==='f'){if(soh.fid!==fid||!soh.m.length){sohY();soru=''}}e
 $('stb').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.sek;if(k!=='y')return git(k);if(ek==='s')return;if(rd('dk540-ai',0))return sohAc();git('y')};
 box.onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,f=bul(fid);
  if(d.f){fid=d.f;atla=[];sec='';return git('f')}
- if(d.git){if(d.git==='s'&&ek==='y'){don='y';if(soh.m.length){fid=soh.fid;atla=[...soh.atla]}else sohY()}if(d.git==='b'&&ek!=='f')sec='';if(d.git==='b'&&ek==='f')sec='';return git(d.git)}
+ if(d.git){if(d.git==='s'&&ek==='y'){don='y';if(soh.m.length){fid=soh.fid;atla=[...soh.atla]}else if(!yd)sohY()}if(d.git==='b'&&ek!=='f')sec='';if(d.git==='b'&&ek==='f')sec='';return git(d.git)}
  if(d.no){atla.push(d.no);return ciz()}
  if(d.ok){sec=d.ok;ek='b';return ciz()}
  if(d.bas){atla=[];return ciz()}
