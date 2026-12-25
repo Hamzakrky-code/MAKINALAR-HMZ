@@ -1757,7 +1757,7 @@ y(){const b=rd('dk540-ai',0);return`${fid?geri('Arızaya dön','f'):''}<h2>Yapay
  <details><summary>Konuyu unutur mu?</summary><p>Aynı sohbette unutmaz. Her mesajda konuşmanın devamı ve servis kayıtları birlikte gider. “Düzeldi, kaydet” ile yazdığın iş sonraki sohbetlere de eklenir.</p></details>
  <details><summary>Neler gönderilir?</summary><p>Yazdıkların ve servis kayıtlarında yapılan işler. Makinayı “Aktif” yaptıysan ölçü ve ayarları da gider. Müşteri adı ve seri no eklenmez. Google, ücretsiz kullanımda gönderilenleri kendi ürünlerini geliştirmek için kullanabilir; soruna müşteri adı yazma.</p></details>
  <details><summary>Anahtarım güvende mi?</summary><p>Yalnız bu telefonda saklanır, Google’dan başka yere gönderilmez. Kimseyle paylaşma, GitHub’a yazma. Arkadaşların kendi anahtarını alsın.</p></details>
- <details><summary>Her dediğine güvenebilir miyim?</summary><p>Hayır, yanılabilir. Sentil ve ofset hesabını ona yaptırma; onu İşlemler hesaplar.</p></details>`},
+ <details><summary>Her dediğine güvenebilir miyim?</summary><p>Hayır, yanılabilir. Sentil ve ofset hesabını ona yaptırma; onu İşlemler hesaplar.</p></details><p class="nt">Sürüm 3</p>`},
 s(){const f=bul(fid);return`<div class="sbas">${fid?geri('Arızaya dön','f'):'<span></span>'}<button class="sg" data-yeni="1" id="syeni">Yeni sohbet</button></div><h2>Yapay zekaya sor</h2>${O.M()?O.anahtar(1):''}<div id="cl" class="cl" role="log" aria-live="polite"></div><p class="res" id="smsg" role="status"></p>
  <div class="yaz"><div class="two" id="shiz"><button data-hiz="Denedim, düzelmedi.">Denedim, düzelmedi</button><button data-git="b">Düzeldi, kaydet</button></div><div class="ysat"><textarea id="st" rows="2" maxlength="1200" aria-label="Mesajın">${esc(soru)}</textarea><button class="pri" id="sgon"></button></div><div class="sbas"><button class="sg" data-kop="1">Soruyu kopyala</button><button class="sg" data-git="y">Nasıl çalışır?</button></div></div>`}
 };
@@ -1789,14 +1789,24 @@ HT.rate_limited='Ücretsiz hak şimdilik doldu. Bir dakika sonra yeniden dene. Y
 // Gemini: anahtar yalnız bu cihazda durur; model listesi Google'dan alınır, dolu veya kapanmış modelde sıradakine geçilir
 const GU='https://generativelanguage.googleapis.com/v1beta/';
 async function gHata(r){let j={};try{j=await r.json()}catch(e){}const t=JSON.stringify(j);return r.status===401||r.status===403||/API_KEY|API key/i.test(t)?'key':r.status===429?'rate_limited':r.status>=500?'busy':r.status===404?'yok':'diger'}
-async function gModel(key){const r=await fetch(GU+'models?pageSize=200',{headers:{'x-goog-api-key':key}});if(!r.ok)throw{code:await gHata(r)};const L=((await r.json()).models||[]).filter(m=>(m.supportedGenerationMethods||[]).includes('generateContent')).map(m=>/^models\/(gemini-(\d+(?:\.\d+)?)-flash(-lite)?)$/.exec(m.name)).filter(Boolean),al=l=>L.filter(m=>!!m[3]===l).sort((a,b)=>b[2]-a[2]).slice(0,2).map(m=>m[1]);const S=[...al(false),...al(true)];if(!S.length)S.push('gemini-flash-latest');wr('dk540-gmodel',S);return S}
-async function gemini(msgs,o){const key=rd('dk540-gkey','');if(!key)throw{code:'key'};let L=rd('dk540-gmodel',null)||await gModel(key),son='diger',tur=0;
- for(let i=0;i<L.length;i++){const r=await fetch(GU+'models/'+L[i]+':streamGenerateContent?alt=sse',{method:'POST',signal:o.signal,headers:{'content-type':'application/json','x-goog-api-key':key},body:JSON.stringify({contents:msgs.map(m=>({role:m.role==='user'?'user':'model',parts:[{text:m.content}]}))})});
-  if(!r.ok){const h=await gHata(r);if(h==='key')throw{code:h};if(son!=='rate_limited')son=h;if(i===L.length-1&&son==='yok'&&!tur++){L=await gModel(key);i=-1}continue}
-  const rd1=r.body.getReader(),td=new TextDecoder;let buf='',text='',bit='';const al=s=>{if(!s.startsWith('data:'))return;let j;try{j=JSON.parse(s.slice(5))}catch(e){return}if(j.error)throw{code:'busy'};const c=(j.candidates||[])[0];if(!c)return;for(const p of(c.content&&c.content.parts)||[])if(p.text&&!p.thought)text+=p.text;if(c.finishReason)bit=c.finishReason;if(text)o.onText({text})};
-  for(;;){const{done,value}=await rd1.read();buf+=done?td.decode():td.decode(value,{stream:true});const s=buf.split(/\r?\n/);buf=done?'':s.pop();s.forEach(al);if(done)break}
-  if(!text)throw{code:'bos'};return{text,truncated:bit==='MAX_TOKENS'}}
- throw{code:son}}
+async function gModel(key){const c=new AbortController,z=setTimeout(()=>c.abort(),15000);let r;try{r=await fetch(GU+'models?pageSize=200',{headers:{'x-goog-api-key':key},signal:c.signal});if(!r.ok)throw{code:await gHata(r)};r=await r.json()}finally{clearTimeout(z)}
+ const L=(r.models||[]).filter(m=>(m.supportedGenerationMethods||[]).includes('generateContent')).map(m=>/^models\/(gemini-(\d+(?:\.\d+)?)-flash(-lite)?)$/.exec(m.name)).filter(Boolean),al=l=>L.filter(m=>!!m[3]===l).sort((a,b)=>b[2]-a[2]).map(m=>m[1]),F=al(false),T=al(true);
+ // en yeni Flash ücretsiz kullanımda sık sık yanıtsız kalıyor: sona bırakılır
+ const S=[F[1],T[0],F[2],T[1],F[0]].filter(Boolean);if(!S.length)S.push('gemini-flash-latest');wr('dk540-gm2',S);return S}
+let gKotu={};
+async function gemini(msgs,o){const key=rd('dk540-gkey','');if(!key)throw{code:'key'};const iyi=rd('dk540-giyi',''),bas=Date.now();let L=rd('dk540-gm2',null)||await gModel(key);L=[...L].sort((a,b)=>(b===iyi)-(a===iyi));const T=L.filter(m=>!(gKotu[m]>Date.now()));if(T.length)L=T;const iz=[];let n=0;
+ const yaz=()=>{const d=$('cy');if(d)d.textContent=`${n?'Google yoğun, başka modele soruluyor':'Kayıtlara bakıyor'}… ${Math.round((Date.now()-bas)/1000)} sn`},say=setInterval(yaz,1000);
+ try{for(const m of L){for(const dus of /gemini-[3-9]/.test(m)?[1,0]:[0]){if(o.signal.aborted)throw{code:'aborted'};
+  const c=new AbortController,dur=()=>c.abort();o.signal.addEventListener('abort',dur);let z=setTimeout(dur,20000),text='',bit='';
+  try{const r=await fetch(GU+'models/'+m+':streamGenerateContent?alt=sse',{method:'POST',signal:c.signal,headers:{'content-type':'application/json','x-goog-api-key':key},body:JSON.stringify({contents:msgs.map(x=>({role:x.role==='user'?'user':'model',parts:[{text:x.content}]})),...(dus?{generationConfig:{thinkingConfig:{thinkingLevel:'low'}}}:{})})});
+   if(!r.ok){const h=await gHata(r);if(h==='key')throw{code:'key'};if(r.status===400&&dus)continue;iz.push([m,r.status]);gKotu[m]=Date.now()+(r.status===429?6e4:3e5);n++;break}
+   const q=r.body.getReader(),td=new TextDecoder;let buf='';const al=s=>{if(!s.startsWith('data:'))return;let j;try{j=JSON.parse(s.slice(5))}catch(e){return}const k=(j.candidates||[])[0];if(!k)return;for(const p of(k.content&&k.content.parts)||[])if(p.text&&!p.thought)text+=p.text;if(k.finishReason)bit=k.finishReason;if(text){clearInterval(say);clearTimeout(z);z=setTimeout(dur,20000);o.onText({text})}};
+   for(;;){const{done,value}=await q.read();buf+=done?td.decode():td.decode(value,{stream:true});const s=buf.split(/\r?\n/);buf=done?'':s.pop();s.forEach(al);if(done)break}
+   if(text){wr('dk540-giyi',m);return{text,truncated:bit==='MAX_TOKENS'}}iz.push([m,'boş']);n++;break
+  }catch(e){if(e&&e.code==='key')throw e;if(o.signal.aborted)throw{code:'aborted'};if(text)return{text,truncated:true};if(!c.signal.aborted)throw{code:'ag'};iz.push([m,'süre']);gKotu[m]=Date.now()+3e5;n++;break}
+  finally{clearTimeout(z);o.signal.removeEventListener('abort',dur)}}}
+ if(iz.length&&iz.every(x=>x[1]===404))localStorage.removeItem('dk540-gm2');
+ const dolu=iz.length&&iz.every(x=>x[1]===429);HT.oz=(dolu?HT.rate_limited:'Google şu an cevap vermiyor. Mesajın kutuda duruyor, biraz sonra yeniden gönder.')+' ('+iz.map(x=>x[0].replace('gemini-','')+': '+x[1]).join(', ')+')';throw{code:'oz'}}finally{clearInterval(say)}}
 async function baglan(){return rd('dk540-gkey','')?gemini:undefined}
 async function sorSimdi(hazir){if(ac)return;const e=$('st'),f=bul(fid),t=hazir||e.value.trim()||(!soh.m.length&&f?f.t:'');if(!t){msg('Önce mesajını yaz.',1);e.focus();return}
  const S=soh,c=ac=new AbortController;let son='';if(!S.m.length){S.fid=fid;S.atla=[...atla]}const mk=O.aktif()?O.M().id:'',dg=S.m.length&&S.mk!==mk;S.mk=mk;
@@ -1822,7 +1832,7 @@ box.onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.datase
  if(d.isl)return O.show('o');
  if(d.kop)return kopya();
  if(d.sor){if(d.sor==='2'){fid='';atla=[];sohY();soru=ara}else if(soh.fid!==fid||!soh.m.length){sohY();soru=''}don=ek;return git(rd('dk540-ai',0)?'s':'y')}
- if(d.bag){const k=$('gk').value.trim();if(!/^\S{20,}$/.test(k))return msg('Anahtarın tamamını yapıştır.',1);msg('Bağlanıyor…');b.disabled=true;return gModel(k).then(()=>{wr('dk540-gkey',k);wr('dk540-ai',1);if(ek!=='y')return;don=fid?'f':'l';if(!soh.m.length)sohY();git('s')},e=>{b.disabled=false;if(ek==='y')msg(e&&e.code==='key'?'Anahtar kabul edilmedi. Baştan kopyalayıp yapıştır.':e&&e.code?'Google şu an cevap vermiyor. Biraz sonra dene.':'Bağlanılamadı. İnterneti kontrol et.',1)})}
+ if(d.bag){const k=$('gk').value.trim();if(!/^\S{20,}$/.test(k))return msg('Anahtarın tamamını yapıştır.',1);msg('Bağlanıyor…');b.disabled=true;return gModel(k).then(()=>{wr('dk540-gkey',k);gKotu={};wr('dk540-ai',1);if(ek!=='y')return;don=fid?'f':'l';if(!soh.m.length)sohY();git('s')},e=>{b.disabled=false;if(ek==='y')msg(e&&e.code==='key'?'Anahtar kabul edilmedi. Baştan kopyalayıp yapıştır.':e&&e.code?'Google şu an cevap vermiyor. Biraz sonra dene.':'Bağlanılamadı. İnterneti kontrol et.',1)})}
  if(d.kes){wr('dk540-ai',0);wr('dk540-gkey','');return ciz()}
  if(d.aktif){O.aktifYap();const t=document.createElement('div');t.innerHTML=O.anahtar(1);b.replaceWith(t.firstChild);return}
  if(d.gon)return sorSimdi();
