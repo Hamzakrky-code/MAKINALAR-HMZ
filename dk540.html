@@ -1824,7 +1824,7 @@ y(){const b=rd('dk540-ai',0);return`${yd?geri('Sohbete dön','s'):fid?geri('Arı
  <details><summary>Konuyu unutur mu?</summary><p>Aynı sohbette unutmaz. Her mesajda konuşmanın devamı ve servis kayıtları birlikte gider. “Düzeldi, kaydet” ile yazdığın iş sonraki sohbetlere de eklenir.</p></details>
  <details><summary>Neler gönderilir?</summary><p>Yazdıkların ve servis kayıtlarında yapılan işler. Makinayı “Aktif” yaptıysan ölçü ve ayarları da gider. Müşteri adı ve seri no eklenmez. Google, ücretsiz kullanımda gönderilenleri kendi ürünlerini geliştirmek için kullanabilir; soruna müşteri adı yazma.</p></details>
  <details><summary>Anahtarım güvende mi?</summary><p>Yalnız bu telefonda saklanır, Google’dan başka yere gönderilmez. Kimseyle paylaşma, GitHub’a yazma. Arkadaşların kendi anahtarını alsın.</p></details>
- <details><summary>Her dediğine güvenebilir miyim?</summary><p>Hayır, yanılabilir. Sentil ve ofset hesabını ona yaptırma; onu İşlemler hesaplar.</p></details>${b?'<button class="sg" data-kes="1">Bağlantıyı kapat (anahtarı siler)</button>':''}<p class="nt">Sürüm 5</p>`},
+ <details><summary>Her dediğine güvenebilir miyim?</summary><p>Hayır, yanılabilir. Sentil ve ofset hesabını ona yaptırma; onu İşlemler hesaplar.</p></details>${b?'<button class="sg" data-kes="1">Bağlantıyı kapat (anahtarı siler)</button>':''}<p class="nt">Sürüm 6</p>`},
 s(){const f=bul(fid);return`<div class="sbas">${fid?geri('Arızaya dön','f'):'<span></span>'}<button class="sg" data-yeni="1" id="syeni">Yeni sohbet</button></div><h2>Yapay zekaya sor</h2>${O.M()?O.anahtar(1):''}<div id="cl" class="cl" role="log" aria-live="polite"></div><p class="res" id="smsg" role="status"></p>
  <div class="yaz"><div class="two" id="shiz"><button data-hiz="Denedim, düzelmedi.">Denedim, düzelmedi</button><button data-git="b">Düzeldi, kaydet</button></div><div class="ysat"><textarea id="st" rows="2" maxlength="1200" aria-label="Mesajın">${esc(soru)}</textarea><button class="pri" id="sgon"></button></div><div class="sbas"><button class="sg" data-kop="1">Soruyu kopyala</button><button class="sg" data-git="y">Nasıl çalışır?</button></div></div>`}
 };
@@ -1916,4 +1916,17 @@ box.onchange=e=>{if(e.target.id==='rt'){tumu=e.target.checked;ciz(false)}};
 window.dkServis={ac:()=>ciz(false),yenile:()=>{const a=document.activeElement;if(!document.body.classList.contains('srv')||ac||(a&&box.contains(a)&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)))return;if(ek!=='b'&&ek!=='s')ciz(false)}};
 if(document.body.classList.contains('srv'))ciz();
 }
+</script>
+<script>// Yeni dosya yüklendiyse sayfayı kendiliğinden yeniler. Kullanılmaya başlandıysa yarım kalan iş gitmesin diye sorar.
+(()=>{if(!/^http/.test(location.protocol))return;
+const bu=Date.parse(document.lastModified),ad=location.pathname,gor=k=>{try{return sessionStorage.getItem(k)}catch(e){return null}},yaz=(k,v)=>{try{sessionStorage.setItem(k,v);return true}catch(e){return false}};
+let dokundu=false,son=0,cubuk=null;for(const o of['pointerdown','keydown'])addEventListener(o,()=>dokundu=true,{capture:true,passive:true});
+async function bak(){if(Date.now()-son<2e4||cubuk)return;son=Date.now();let t;try{const r=await fetch(location.href.split('#')[0],{method:'HEAD',cache:'no-store'});if(!r.ok)return;t=Date.parse(r.headers.get('last-modified')||'')}catch(e){return}
+ if(!(t-bu>1500))return;
+ if(!dokundu&&gor('yenile:'+ad)!==String(t)&&yaz('yenile:'+ad,String(t)))return location.reload();
+ cubuk=document.createElement('div');cubuk.setAttribute('role','status');cubuk.style.cssText='position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));max-width:460px;margin:0 auto;z-index:90;display:flex;align-items:center;gap:10px;background:#111;color:#fff;border-radius:12px;padding:10px 12px;font-size:16px';
+ const s=document.createElement('span');s.textContent='Yeni sürüm var.';s.style.flex='1';const d=(x,a,f)=>{const b=document.createElement('button');b.textContent=x;b.style.cssText='min-height:44px;padding:0 16px;border-radius:9px;font:inherit;font-weight:700;border:1px solid #ffd21a;'+a;b.onclick=f;return b};
+ cubuk.append(s,d('Sonra','background:none;color:#ffd21a',()=>cubuk.remove()),d('Yenile','background:#ffd21a;color:#111',()=>location.reload()));document.body.append(cubuk)}
+bak();setInterval(()=>{if(!document.hidden)bak()},3e5);document.addEventListener('visibilitychange',()=>{if(!document.hidden)bak()});addEventListener('pageshow',e=>{if(e.persisted)bak()});
+})();
 </script></body></html>
