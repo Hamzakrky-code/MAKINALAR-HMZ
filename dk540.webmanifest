@@ -1,0 +1,22 @@
+{
+ "name": "DK540",
+ "short_name": "DK540",
+ "lang": "tr",
+ "start_url": "dk540.html",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#14181a",
+ "theme_color": "#0f4a61",
+ "icons": [
+  {
+   "src": "simge-180.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  },
+  {
+   "src": "simge-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}
