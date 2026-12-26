@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="tr"><head><meta charset="utf-8"><meta name="surum" content="1798321163"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="tr"><head><meta charset="utf-8"><meta name="surum" content="1798321685"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="DK540"><meta name="theme-color" content="#5a6135"><link rel="manifest" href="dk540.webmanifest"><link rel="apple-touch-icon" href="simge-180.png"><link rel="icon" href="simge-180.png"><title>DK540</title>
 <script>// Yeni dosya yüklendiyse sayfayı kendiliğinden yeniler. Dosyanın başındaki damga (meta "surum") sunucudakiyle karşılaştırılır.
 // Kullanılmaya başlandıysa yarım kalan iş gitmesin diye sorar.
@@ -125,6 +125,12 @@ body.ops.srv #srv{display:flex;flex-direction:column}#stb{display:grid;grid-temp
 .yaz{position:sticky;bottom:0;margin:auto -14px 0;padding:8px 14px 6px;background:var(--bg);border-top:1px solid var(--line)}.yaz .two button{min-height:44px;font-size:15px;padding:0 8px}.ysat{display:flex;gap:8px;align-items:stretch;margin-top:8px}#srv .ysat textarea{flex:1;resize:none}.yaz .sg{margin:0}#srv details p{margin:4px 0 10px;font-size:16px}
 #main button{padding:0 11px}
 @media(min-width:800px){body{display:grid;grid-template:auto 1fr/1fr}body.set:not(.ops){grid-template:auto auto 1fr/1fr 380px}#tabs{grid-column:1/-1}#tabs button{flex:none;padding:0 16px}header{grid-column:1/-1}#pan{max-height:none;border-top:0;border-left:1px solid var(--line)}}
+/* üst bant ve altındaki ikinci bant tek renk */
+:root{--haki:#5a6135}header,#tabs,#otop,#otb,#stb,#hust{background:var(--haki)!important;color:#fff}header{border-bottom:0!important}#tabs{border-bottom:0!important;padding:0 14px 8px!important}
+#views button,#ayb,#tabs button,#otb button,#stb button,#hust button,#ops #oyeni,#ops #omk{background:var(--haki);color:#fff;border-color:#ffffff66}#ops #omk option{background:var(--pan);color:var(--ink)}
+#views button.on,#ayb.on,#tabs button.on,#otb button.on,#stb button.on,#hust button.on{background:#fff;color:#3a4020;border-color:#fff}
+#otop,#otb,#stb{box-shadow:0 0 0 100vmax var(--haki);clip-path:inset(0 -100vmax)}#otop{margin:-12px 0 0!important;padding:4px 0 0}#otb{padding:8px 0 10px!important}#stb{border-bottom:0!important;padding:4px 14px 10px!important}
+#hust{left:0!important;right:0!important;top:0!important;padding:8px}#hust button{white-space:nowrap}@media(max-width:380px){#hust button{font-size:14px;padding:0 3px}#hx{padding:0 7px!important}}.hrk #map{top:68px!important}
 </style>
 <header><div id="bar"><h1><a href="index.html" id="ev" aria-label="Ana sayfaya dön"><svg viewBox="0 0 24 24" width="29" height="29" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M6 10v9h4.5v-5h3v5H18v-9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>DK540</a></h1><div class="row" id="main"><button data-m="3" class="on">3D model</button><button data-m="o">İşlemler</button><button data-m="s">Servis</button></div></div><div class="row" id="views"></div><button id="ayb" aria-expanded="false" aria-controls="pan">Ayarlar</button></header>
 <div class="row" id="tabs"><button data-t="p" class="on">Parça</button><button data-t="a">Ayar</button><button data-t="m">Hareket</button><button data-t="l">Liste</button><button data-t="g">Görünüm</button></div>
@@ -134,7 +140,7 @@ body.ops.srv #srv{display:flex;flex-direction:column}#stb{display:grid;grid-temp
 <dialog id="kbil" aria-labelledby="kbb"></dialog>
 <dialog id="cbig" aria-label="Çerçeve"><button id="cx">Kapat</button><div id="cf"></div><p id="ci" aria-live="polite"></p></dialog>
 <div id="srv"><div id="stb"><button data-sek="l" class="on">Arızalar</button><button data-sek="r">Servis kayıtları</button><button data-sek="y">Yapay zeka</button></div><div class="in" id="sbd"></div></div>
-<div id="ops"><div class="in"><div id="otop"><select id="omk" aria-label="Müşteri"></select><button id="oyeni" type="button">+ Yeni müşteri</button></div><p id="ost" role="status"></p><div id="otb"></div><div id="onx"></div><p id="onm" class="omsg bad" role="status"></p><div id="obd"></div></div></div>
+<div id="ops"><div class="in"><div id="otop"><select id="omk" aria-label="Müşteri"></select><button id="oyeni" type="button">+ Yeni müşteri</button></div><div id="otb"></div><p id="ost" role="status"></p><div id="onx"></div><p id="onm" class="omsg bad" role="status"></p><div id="obd"></div></div></div>
 <div id="pan">
  <section id="tp">
   <div id="sel" style="margin-top:8px"><div id="no"></div><div id="info"></div></div>
@@ -163,7 +169,7 @@ body.ops.srv #srv{display:flex;flex-direction:column}#stb{display:grid;grid-temp
  <section id="tg" class="hid">
   <div class="chk" id="layers"></div>
   <div class="act"><button id="undo">Geri getir</button><button id="all">Tümünü getir</button></div>
-  <p class="nt" id="gm"></p><ul id="gone"></ul><div class="act"><button onclick="const p=this.parentNode.nextElementSibling;p.textContent='Bakılıyor…';yenileBak().then(t=>p.textContent=t)">Yeni sürüm var mı?</button></div><p class="nt">Sürüm 30</p></section>
+  <p class="nt" id="gm"></p><ul id="gone"></ul><div class="act"><button onclick="const p=this.parentNode.nextElementSibling;p.textContent='Bakılıyor…';yenileBak().then(t=>p.textContent=t)">Yeni sürüm var mı?</button></div><p class="nt">Sürüm 31</p></section>
 </div>
 <script>/**
  * @license
@@ -2028,7 +2034,7 @@ y(){const b=rd('dk540-ai',0);return`${yd?geri('Sohbete dön','s'):fid?geri('Arı
  <details><summary>Konuyu unutur mu?</summary><p>Aynı sohbette unutmaz. Her mesajda konuşmanın devamı ve servis kayıtları birlikte gider. “Düzeldi, kaydet” ile yazdığın iş sonraki sohbetlere de eklenir.</p></details>
  <details><summary>Neler gönderilir?</summary><p>Yazdıkların ve servis kayıtlarında yapılan işler. Makinayı “Aktif” yaptıysan ölçü ve ayarları da gider. Müşteri adı ve seri no eklenmez. Google, ücretsiz kullanımda gönderilenleri kendi ürünlerini geliştirmek için kullanabilir; soruna müşteri adı yazma.</p></details>
  <details><summary>Anahtarım güvende mi?</summary><p>Yalnız bu telefonda saklanır, Google’dan başka yere gönderilmez. Kimseyle paylaşma, GitHub’a yazma. Arkadaşların kendi anahtarını alsın.</p></details>
- <details><summary>Her dediğine güvenebilir miyim?</summary><p>Hayır, yanılabilir. Sentil ve ofset hesabını ona yaptırma; onu İşlemler hesaplar.</p></details>${b?'<button class="sg" data-kes="1">Bağlantıyı kapat (anahtarı siler)</button>':''}<p class="nt">Sürüm 30</p>`},
+ <details><summary>Her dediğine güvenebilir miyim?</summary><p>Hayır, yanılabilir. Sentil ve ofset hesabını ona yaptırma; onu İşlemler hesaplar.</p></details>${b?'<button class="sg" data-kes="1">Bağlantıyı kapat (anahtarı siler)</button>':''}<p class="nt">Sürüm 31</p>`},
 s(){const f=bul(fid);return`<div class="sust"><div class="sbas">${fid?geri('Arızaya dön','f'):''}<h2>Yapay zekaya sor</h2><button class="sg" data-yeni="1" id="syeni">Yeni sohbet</button></div>${O.M()?O.anahtar(1):''}</div><div id="cl" class="cl" role="log" aria-live="polite"></div><p class="res" id="smsg" role="status"></p>
  <div class="yaz"><div class="two" id="shiz"><button data-hiz="Denedim, düzelmedi.">Denedim, düzelmedi</button><button data-git="b">Düzeldi, kaydet</button></div><div class="ysat"><textarea id="st" rows="2" maxlength="1200" aria-label="Mesajın">${esc(soru)}</textarea><button class="pri" id="sgon"></button></div><div class="sbas"><button class="sg" data-kop="1">Soruyu kopyala</button><button class="sg" data-git="y">Nasıl çalışır?</button></div></div>`}
 };
