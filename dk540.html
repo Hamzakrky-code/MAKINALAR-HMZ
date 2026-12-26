@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="tr"><head><meta charset="utf-8"><meta name="surum" content="1798313590"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="tr"><head><meta charset="utf-8"><meta name="surum" content="1798314638"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="DK540"><meta name="theme-color" content="#0f4a61"><link rel="manifest" href="dk540.webmanifest"><link rel="apple-touch-icon" href="simge-180.png"><link rel="icon" href="simge-180.png"><title>DK540</title>
 <script>// Yeni dosya yüklendiyse sayfayı kendiliğinden yeniler. Dosyanın başındaki damga (meta "surum") sunucudakiyle karşılaştırılır.
 // Kullanılmaya başlandıysa yarım kalan iş gitmesin diye sorar.
@@ -81,6 +81,7 @@ body.izle:not(.ops) #views,body.izle #ayb,body.izle #tabs{display:none}.ks{margi
 .g2,.g3{display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr));align-items:end}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
 .fi{display:grid;gap:3px;font-size:14px;margin-top:6px}.fi input,.fi select{width:100%;font-size:17px;background:var(--pan);padding:0 10px}
 #ops fieldset{border:1px solid var(--line);border-radius:10px;margin:10px 0;padding:4px 10px 10px}#ops legend{font-weight:700;padding:0 4px;font-size:15px}
+#ops details.bn{background:var(--pan);border:1px solid var(--line);border-radius:12px;padding:4px 14px;margin-top:16px}#ops .bn ol{margin:8px 0;padding-left:24px;font-size:16px;line-height:1.45}#ops .bn ol li{display:list-item;border:0;padding:0;margin:0 0 10px}#ops .bn ol{list-style:decimal}#ops .bn ol li b{width:auto;display:block}#ops .bn .dk{color:var(--bad)}#ops .bn .ky{font-size:14px;color:var(--mut)}
 #ops details,#srv details{border-top:1px solid var(--line);margin-top:12px;padding-top:4px}#ops summary,#srv summary{min-height:44px;display:flex;align-items:center;font-weight:700;cursor:pointer;color:var(--teal)}#ops summary::before,#srv summary::before{content:'+';width:22px;font-size:20px}#ops details[open]>summary::before,#srv details[open]>summary::before{content:'−'}
 .fr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;align-items:center;margin-top:4px}.fr .t{grid-area:1/2}.fr .l{grid-area:2/1}.fr .r{grid-area:2/3}.fr .b{grid-area:3/2}.fr .fi{font-weight:700}.fr .c{grid-area:2/2;height:78px;border:9px solid var(--mut);border-radius:3px;display:grid;grid-template-columns:auto auto;justify-content:space-between;align-content:space-between}
 .fr i,legend i{font-style:normal;font-weight:800;font-size:13px;background:#ffd21a;color:#111;border-radius:3px;padding:0 5px}
@@ -160,7 +161,7 @@ body.ops.srv #srv{display:flex;flex-direction:column}#stb{display:grid;grid-temp
  <section id="tg" class="hid">
   <div class="chk" id="layers"></div>
   <div class="act"><button id="undo">Son kaldırmayı geri al</button><button id="all">Hepsini geri getir</button></div>
-  <p class="nt" id="gm"></p><ul id="gone"></ul><div class="act"><button onclick="const p=this.parentNode.nextElementSibling;p.textContent='Bakılıyor…';yenileBak().then(t=>p.textContent=t)">Yeni sürüm var mı?</button></div><p class="nt">Sürüm 22</p></section>
+  <p class="nt" id="gm"></p><ul id="gone"></ul><div class="act"><button onclick="const p=this.parentNode.nextElementSibling;p.textContent='Bakılıyor…';yenileBak().then(t=>p.textContent=t)">Yeni sürüm var mı?</button></div><p class="nt">Sürüm 23</p></section>
 </div>
 <script>/**
  * @license
@@ -1801,6 +1802,18 @@ function servisS(g){const m=norm(g.m),L=log(),q=sonuc(g),f1=g.K.find(x=>x.t==='f
   <h3>Gönyelerin toplam hareketi (mm)</h3><p class="nt">Artı ileri, eksi geri.</p><table><tr><th></th>${H.map(h=>`<th>${h}. kafa</th>`).join('')}</tr>${['X','Y'].map(ax=>`<tr><td>${ax} gönyesi</td>${H.map(h=>`<td>${sgn(t[h+ax])}</td>`).join('')}</tr>`).join('')}</table>${D.reverse(t).length?'<div class="act"><button data-don="">Başlangıç ayarına dön</button></div>':''}</details>`}
 // geçmişten açılan düzeltme bitince aynı servise dönülür
 const hDon=()=>{if(!hd)return false;const o=hd;hd=null;W=o.w&&o.w.base===lastId()?o.w:0;if(W)saveW();else resetW();tab='h';hv=o.hv;hs=o.hs;editId='';render();$('ops').scrollTop=0;return true};
+const SARI=`<details class="bn" id="sari"><summary>Bilgi notu: Kaynak dikişi sararıyorsa</summary>
+<p><b>Sebep:</b> Kaynak süresi çok uzun veya ütü çok sıcak.</p>
+<p class="dk"><b>Dikkat:</b> Ütü sıcaktır, ölçerken yakar.</p>
+<ol><li><b>Ütünün gerçek ısısını ölç.</b> Kaynak yapan yüzeyi birkaç noktadan temaslı ölçerle ölç. Kızılötesi yanlış gösterir.</li>
+<li><b>Ekrandaki ısıyla karşılaştır.</b> Ayarlanan ısıdan en fazla 5 °C sapabilir.</li>
+<li><b>Isı ayarına bak.</b> Genelde 235–255 °C olur.</li>
+<li><b>Kaynak süresine bak.</b> Profil firmasının verdiği süreyle karşılaştır.</li>
+<li><b>Tek ayarı değiştir.</b> Isıyı 5 °C veya süreyi 5 saniye düşür. İkisini birden değiştirme.</li>
+<li><b>Yeniden kaynat, dikişe bak.</b> Hâlâ sarıysa bir adım daha dene.</li></ol>
+<p>Profil firmasının veya Yılmaz’ın verdiği değer farklıysa o geçerlidir. Renkli profilde sararma görünmeyebilir.</p>
+<p>Teflonun kendi rengi çok bozulduysa eskimiştir, değiştir. Bu ayrı bir konudur.</p>
+<p class="ky">Genel PVC kaynak kılavuzlarından (EPPA ve BPF), DK 540’a özel değildir. Bakma sırası bizim düzenimizdir.</p></details>`;
 const V={
  m(){const m=M(),n=formM==='yeni'||!m,d=n?D.DEF:m,q=draft(),v=(k,x)=>k in q?q[k]:x,L=m?D.learn(log()):{};
   return `<h2>${n?'Yeni makina':'Müşteri ve makina bilgileri'}</h2><div class="g2">${inp('musteri','Firma adı (müşteri)',v('musteri',n?'':firma(m)),'txt')}${inp('seri','Seri no',v('seri',n?'':m.seri),'txt')}${inp('ad','Makina modeli',v('ad',n?'DK 540':m.ad),'txt')}${inp('master','Masterın gerçek boyu (mm)',v('master',T(d.master)))}</div>
@@ -1825,7 +1838,7 @@ const V={
   ${rows.map((r,i)=>`<fieldset><legend>${num(r.o)?`Önerilen: ${fmt(Math.abs(r.o))} mm ${yon(r.o)}`:'Gönye ayarı'}</legend><div class="g3">${sel('h'+i,'Kafa',H.map(h=>[h,h+'. kafa']),r.h)}${sel('ax'+i,'Gönye',[['X','X gönyesi'],['Y','Y gönyesi']],r.ax)}${sel('y'+i,'Yön',[[1,'İleri'],[-1,'Geri']],r.y)}</div><div class="g3">${inp('a'+i,'Sentil, 1. uç (mm)',r.a)}${inp('b'+i,'2. uç (boşsa aynı)',r.b)}<div class="fi"><span>&nbsp;</span><div class="act" style="margin:0"><button data-3dr="${i}">3D</button><button data-rm="${i}">Sil</button></div></div></div></fieldset>`).join('')}
   <div class="act"><button data-do="satir">Gönye ekle</button></div>${inp('not','Not',q.not||'','txt')}
   <p id="omsg" class="omsg" role="status"></p><div class="act"><button class="pri" data-do="ak">Ayarı kaydet</button></div>`},
- d(){return `<h2>Diğer işler</h2><div class="menu">${[['mus','Müşteriler','Bütün müşteriler ve geçmişleri'],['mb','Müşteri ve makina bilgileri','Firma, seri no, offset, master boyu, tolerans']].map(([k,t,x])=>`<button data-do="${k}"><b>${t}</b><small>${x}</small></button>`).join('')}</div>${window.dkYedek?window.dkYedek():''}`},
+ d(){return `<h2>Diğer işler</h2><div class="menu">${[['mus','Müşteriler','Bütün müşteriler ve geçmişleri'],['mb','Müşteri ve makina bilgileri','Firma, seri no, offset, master boyu, tolerans']].map(([k,t,x])=>`<button data-do="${k}"><b>${t}</b><small>${x}</small></button>`).join('')}</div>${SARI}${window.dkYedek?window.dkYedek():''}`},
  w(){const m=M();if(!m)return first();if(yeni)return `<h2>Yeni müşteri</h2><p>Her müşterinin ölçüsü, ayarı ve offseti ayrı tutulur.</p>${musteriForm()}${big('yvaz','Vazgeç','')}`;const w=wz();return SC[w.scr](m,w)},
  h(){if(hv&&!firmaMak(hv).length)hv='';if(!hv)return musteriler();const g=hs&&servisler(hv).find(x=>x.no===hs);if(!g||g.m.id!==mid){hs='';return firmaS()}return servisS(g)}};
 function render(){D.on=(o=>Object.keys(o).length?o:null)(D.ortak(machines().filter(x=>x.id!==mid).map(x=>all('kayitlar').filter(y=>y.mid===x.id))));onayK='';const m=M();noM=!m;if(!m&&!(tab==='m'&&formM==='yeni'))tab='w';for(const b of $('otb').children)b.classList.toggle('on',b.dataset.go===(tab==='w'||tab==='h'?tab:'d'));$('otb').classList.toggle('hid',!m);$('obd').innerHTML=V[tab]();head();if(tab==='w'&&m&&!yeni)calc()}
@@ -2007,7 +2020,7 @@ y(){const b=rd('dk540-ai',0);return`${yd?geri('Sohbete dön','s'):fid?geri('Arı
  <details><summary>Konuyu unutur mu?</summary><p>Aynı sohbette unutmaz. Her mesajda konuşmanın devamı ve servis kayıtları birlikte gider. “Düzeldi, kaydet” ile yazdığın iş sonraki sohbetlere de eklenir.</p></details>
  <details><summary>Neler gönderilir?</summary><p>Yazdıkların ve servis kayıtlarında yapılan işler. Makinayı “Aktif” yaptıysan ölçü ve ayarları da gider. Müşteri adı ve seri no eklenmez. Google, ücretsiz kullanımda gönderilenleri kendi ürünlerini geliştirmek için kullanabilir; soruna müşteri adı yazma.</p></details>
  <details><summary>Anahtarım güvende mi?</summary><p>Yalnız bu telefonda saklanır, Google’dan başka yere gönderilmez. Kimseyle paylaşma, GitHub’a yazma. Arkadaşların kendi anahtarını alsın.</p></details>
- <details><summary>Her dediğine güvenebilir miyim?</summary><p>Hayır, yanılabilir. Sentil ve ofset hesabını ona yaptırma; onu İşlemler hesaplar.</p></details>${b?'<button class="sg" data-kes="1">Bağlantıyı kapat (anahtarı siler)</button>':''}<p class="nt">Sürüm 22</p>`},
+ <details><summary>Her dediğine güvenebilir miyim?</summary><p>Hayır, yanılabilir. Sentil ve ofset hesabını ona yaptırma; onu İşlemler hesaplar.</p></details>${b?'<button class="sg" data-kes="1">Bağlantıyı kapat (anahtarı siler)</button>':''}<p class="nt">Sürüm 23</p>`},
 s(){const f=bul(fid);return`<div class="sust"><div class="sbas">${fid?geri('Arızaya dön','f'):''}<h2>Yapay zekaya sor</h2><button class="sg" data-yeni="1" id="syeni">Yeni sohbet</button></div>${O.M()?O.anahtar(1):''}</div><div id="cl" class="cl" role="log" aria-live="polite"></div><p class="res" id="smsg" role="status"></p>
  <div class="yaz"><div class="two" id="shiz"><button data-hiz="Denedim, düzelmedi.">Denedim, düzelmedi</button><button data-git="b">Düzeldi, kaydet</button></div><div class="ysat"><textarea id="st" rows="2" maxlength="1200" aria-label="Mesajın">${esc(soru)}</textarea><button class="pri" id="sgon"></button></div><div class="sbas"><button class="sg" data-kop="1">Soruyu kopyala</button><button class="sg" data-git="y">Nasıl çalışır?</button></div></div>`}
 };
