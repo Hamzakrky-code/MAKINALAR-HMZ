@@ -6,7 +6,7 @@
  "scope": "./",
  "display": "standalone",
  "background_color": "#14181a",
- "theme_color": "#0f4a61",
+ "theme_color": "#5a6135",
  "icons": [
   {
    "src": "simge-180.png",
