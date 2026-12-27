@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="tr"><head><meta charset="utf-8"><meta name="surum" content="1798368214"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="tr"><head><meta charset="utf-8"><meta name="surum" content="1798368787"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="DK540"><meta name="theme-color" content="#5a6135"><link rel="manifest" href="dk540.webmanifest"><link rel="apple-touch-icon" href="simge-180.png"><link rel="icon" href="simge-180.png"><title>DK540</title>
 <script>// Yeni dosya yüklendiyse sayfayı kendiliğinden yeniler. Dosyanın başındaki damga (meta "surum") sunucudakiyle karşılaştırılır.
 // Kullanılmaya başlandıysa yarım kalan iş gitmesin diye sorar.
@@ -137,7 +137,7 @@ body.ops.srv #srv{display:flex;flex-direction:column}#stb{display:grid;grid-temp
 #otop,#otb,#stb{box-shadow:0 0 0 100vmax var(--b2);clip-path:inset(0 -100vmax)}#otop{margin:-12px 0 0!important;padding:10px 0 0}#otb{padding:8px 0 10px!important}#stb{border-bottom:0!important;padding:10px 14px!important}
 #hust{left:0!important;right:0!important;top:0!important;padding:8px}#hust button{white-space:nowrap}@media(max-width:380px){#hust button{font-size:14px;padding:0 3px}#hx{padding:0 7px!important}}.hrk #map{top:68px!important}
 </style>
-<header><div id="bar"><h1><a href="index.html" id="ev" aria-label="Ana sayfaya dön"><svg viewBox="0 0 24 24" width="29" height="29" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M6 10v9h4.5v-5h3v5H18v-9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>DK540</a></h1><div class="row" id="main"><button data-m="3" class="on">3D model</button><button data-m="o">İşlemler</button><button data-m="s">Servis</button></div></div><div class="row" id="views"></div><button id="ayb" aria-expanded="false" aria-controls="pan">Ayarlar</button></header>
+<header><div id="bar"><h1><a href="index.html" id="ev" aria-label="Ana sayfaya dön"><svg viewBox="0 0 24 24" width="29" height="29" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M6 10v9h4.5v-5h3v5H18v-9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>DK540</a></h1><div class="row" id="main"><button data-m="3" class="on">3D model</button><button data-m="o">İşlemler</button><button data-m="s">Servis</button></div></div><div class="row" id="views"></div><button id="ayb" aria-expanded="false" aria-controls="pan">Ayarlar</button></header><script>{/* yenilenince son açık bölüm baştan doğru görünsün */let k='3';try{k=JSON.parse(localStorage.getItem('dk540-ekran'))||'3'}catch(e){}if(location.hash==='#3d')k='3';if(k==='o'||k==='s'){document.body.classList.add('ops');if(k==='s')document.body.classList.add('srv');for(const b of document.querySelectorAll('#main button'))b.classList.toggle('on',b.dataset.m===k)}}</script>
 <div class="row" id="tabs"><button data-t="p" class="on">Parça</button><button data-t="a">Ayar</button><button data-t="m">Hareket</button><button data-t="l">Liste</button><button data-t="g">Görünüm</button></div>
 <div id="v"><div id="load">Model yükleniyor…</div><div id="labels"></div><div id="tilt"><button id="tu" aria-label="Daha üstten bak"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M5 15l7-7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button id="td" aria-label="Daha yandan bak"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><div id="fl" class="hid"></div>
  <div id="mode"><button id="solo" class="hid"></button><button id="undo2" class="hid">Geri getir</button><button id="all2" class="hid">Tümünü getir</button></div><div id="hust"><button id="hx" aria-label="Hareketten çık">‹ Geri</button><div class="seg" id="hsec"><button data-g="k">Plakalar</button><button data-g="c">Conta baskı</button><button data-g="e">Eksenler</button></div></div><div id="kes" class="hid"></div><button id="gz" data-gz="1">Butonları gizle</button>
@@ -174,7 +174,7 @@ body.ops.srv #srv{display:flex;flex-direction:column}#stb{display:grid;grid-temp
  <section id="tg" class="hid">
   <div class="chk" id="layers"></div>
   <div class="act"><button id="undo">Geri getir</button><button id="all">Tümünü getir</button></div>
-  <p class="nt" id="gm"></p><ul id="gone"></ul><div class="act"><button onclick="const p=this.parentNode.nextElementSibling;p.textContent='Bakılıyor…';yenileBak().then(t=>p.textContent=t)">Yeni sürüm var mı?</button></div><p class="nt">Sürüm 41</p></section>
+  <p class="nt" id="gm"></p><ul id="gone"></ul><div class="act"><button onclick="const p=this.parentNode.nextElementSibling;p.textContent='Bakılıyor…';yenileBak().then(t=>p.textContent=t)">Yeni sürüm var mı?</button></div><p class="nt">Sürüm 42</p></section>
 </div>
 <script>/**
  * @license
@@ -1318,6 +1318,31 @@ function start(){
   for(const z of[-.03,.03]){ball(M(0xffffff),.095,1.642,z,.012,.009,.014);ball(M(0x1b1b1b),.105,1.642,z,.005,.006,.006);ball(skin,.005,1.62,z*2.7,.018,.026,.01)}
   const hat=add(new T.SphereGeometry(1,28,14,0,Math.PI*2,0,Math.PI/2),capc,.005,1.665,0,.108,.09,.094);hat.material.side=T.DoubleSide;add(new T.CylinderGeometry(.075,.075,.008,28),capc,.09,1.67,0,1,1,1);
   OP.position.set(-1.58,-.29,-.86);scene.add(OP)}
+ // operatör panosundaki parçalar: yerleri çizimdeki deliklerden ölçüldü, görünüşleri 27.12.2026 tarihli fotoğraflardan. Gövde rengi değişmedi
+ const PBT=new T.Group();{const M=(c,o)=>new T.MeshPhongMaterial({color:c,shininess:45,specular:0x2a2a2a,...o}),kara=M(0x24282b),koyu=M(0x0f1112),gri=M(0x9aa2a6,{shininess:90,specular:0x888888}),kir=M(0xd3141b,{shininess:70}),sar=M(0xffd21a),mavi=M(0x2f8fe0,{shininess:80}),V3=(...a)=>new T.Vector3(...a);
+  // eğimli yüzey: x sağa, y yukarı, z yüzeyden dışarı
+  const Y=new T.Group();Y.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(V3(-1,0,0),V3(0,.57,.8216).normalize(),V3(0,.8216,-.57).normalize()));Y.position.set(-1.647,.8616,-.1757);PBT.add(Y);
+  const kat=(g,m,x,y,z)=>{const o=new T.Mesh(g,m);o.position.set(x,y,z);Y.add(o);return o},sil=(m,x,y,z0,z1,r0,r1)=>{const o=kat(new T.CylinderGeometry(r1??r0,r0,z1-z0,36),m,x,y,(z0+z1)/2);o.rotation.x=Math.PI/2;return o},don=(m,x,y,L)=>{const o=kat(new T.LatheGeometry(L.map(([a,b])=>new T.Vector2(a,b)),36),m,x,y,0);o.rotation.x=Math.PI/2;return o};
+  // acil stop: sarı halka, kırmızı mantar
+  sil(sar,-.1615,-.1542,0,.0025,.025);sil(sar,-.1615,-.1542,.0025,.011,.0165,.0155);sil(koyu,-.1615,-.1542,.011,.021,.011);don(kir,-.1615,-.1542,[[0,.019],[.0165,.019],[.02,.0225],[.0205,.029],[.018,.0345],[.011,.0375],[0,.0385]]);
+  // start: mavi
+  sil(gri,.1615,-.1542,0,.006,.0155,.0145);don(mavi,.1615,-.1542,[[0,.005],[.0118,.005],[.0118,.0105],[.0095,.0125],[0,.0132]]);
+  const yaz=(t,x,y,w,h,f)=>{const c=document.createElement('canvas');c.height=128;c.width=Math.round(128*w/h);const q=c.getContext('2d');q.fillStyle='#22282c';q.font=f+' 168px Arial,Helvetica,sans-serif';q.textAlign='center';q.textBaseline='alphabetic';const k=c.width/q.measureText(t).width;q.setTransform(k,0,0,1,c.width/2,125);q.fillText(t,0,0);const m=new T.CanvasTexture(c);m.anisotropy=8;kat(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({map:m,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-4,polygonOffsetUnits:-4}),x,y,.0022)};
+  yaz('DK 540',.0025,-.1567,.161,.0355,'italic 800');yaz('START',.162,-.1775,.0295,.0065,'800');
+  // barkod okuyucu ayağı: üç vida deliğinin üstünde
+  {const g=new T.Shape(),R=.046,r=.021,cy=.028,ky=-.052,a=Math.asin((R-r)/(cy-ky));g.absarc(.243,cy,R,-a,Math.PI+a,false);g.absarc(.243,ky,r,Math.PI+a,2*Math.PI-a,false);kat(new T.ExtrudeGeometry(g,{depth:.007,bevelEnabled:true,bevelThickness:.005,bevelSize:.004,bevelSegments:4,curveSegments:24}),kara,0,0,.002);for(const[x,y]of[[.2764,.046],[.2095,.0458],[.243,-.0492]])sil(koyu,x,y,.012,.0148,.0045)}
+  // okuyucu: sap kısmı operatöre, ağzı sağa ve arkaya bakar
+  const yon=V3(-.45,0,.893).normalize(),K=new T.Group();K.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(yon,V3(0,1,0),yon.clone().cross(V3(0,1,0))));
+  const Yw=(x,y,z)=>{Y.updateMatrixWorld(true);return V3(x,y,z).applyMatrix4(Y.matrix)},dip=Yw(.243,.022,.012),ust=dip.clone().add(V3(0,.135,.012));K.position.copy(ust);PBT.add(K);
+  const boru=(P,r,m,g)=>{const o=new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(P),40,r,14),m);g.add(o);return o},cub=(a,b,r1,r2,m)=>{const A=V3(...a),B=V3(...b),d=B.clone().sub(A),o=new T.Mesh(new T.CylinderGeometry(r2,r1,d.length(),24),m);o.position.copy(A).add(B).multiplyScalar(.5);o.quaternion.setFromUnitVectors(V3(0,1,0),d.normalize());K.add(o);for(const[p,q]of[[A,r1],[B,r2]]){const t=new T.Mesh(new T.SphereGeometry(q,20,14),m);t.position.copy(p);K.add(t)}return o};
+  boru([dip,dip.clone().add(V3(0,.045,.003)),dip.clone().add(V3(0,.09,.018)),ust],.0095,koyu,PBT);cub([0,-.03,0],[0,.012,0],.0125,.0125,kara);
+  cub([-.052,.056,0],[.018,.043,0],.0265,.0275,kara);cub([.018,.043,0],[.03,.0405,0],.0305,.0295,koyu);// kafa ve kapağı
+  cub([-.05,.045,0],[-.098,-.05,0],.0195,.0155,kara);cub([-.029,.022,0],[-.043,0,0],.006,.005,mavi);// tetik
+  boru([V3(0,-.026,0),V3(-.012,-.064,0),V3(-.05,-.074,0),V3(-.087,-.062,0),V3(-.1,-.045,0)],.0075,kara,K);
+  K.updateMatrixWorld(true);const uc=V3(-.102,-.06,0).applyMatrix4(K.matrix),dl=Yw(.2885,-.0012,-.004);boru([uc,uc.clone().add(V3(.004,-.045,-.01)),Yw(.2,-.03,.05),Yw(.255,-.026,.021),Yw(.284,-.009,.0165),dl],.0032,gri,PBT);
+  // ikaz lambası: üst yüzdeki deliğin üstünde
+  let y=.961;for(const[m,h,q]of[[koyu,.045,.029],[M(0x0d6f86),.036,.0275],[koyu,.005,.029],[M(0xffc21a,{emissive:0x6a4a00}),.042,.0275],[koyu,.012,.029]]){const o=new T.Mesh(new T.CylinderGeometry(q,q,h,32),m);o.position.set(-1.3745,y+h/2,.0145);PBT.add(o);y+=h}
+  G.S.o.add(PBT)}
  G.K.o.add(G.C.o,G.D.o);
  const ST={},all=Object.values(PT),L={pano:[],kanal:[],kutu:[]};
  for(const p of all){if(p.h==='S'&&p.up[0]<-1.2&&p.id!=='S47')L.pano.push(p.id);else if(p.name.startsWith('1SA050000')&&'SK'.includes(p.h))L.kanal.push(p.id)}
@@ -1372,7 +1397,7 @@ function start(){
  for(const n of['gesturestart','gesturechange','gestureend'])document.addEventListener(n,e=>e.preventDefault(),{passive:false});cv.addEventListener('touchmove',e=>e.preventDefault(),{passive:false});
  cv.addEventListener('wheel',e=>{e.preventDefault();fly=null;const n=performance.now();if(!wh||n-wh.t>350||Math.hypot(e.clientX-wh.x,e.clientY-wh.y)>6)wh={P:anchor(e.clientX,e.clientY),x:e.clientX,y:e.clientY};wh.t=n;Z=wh.P.clone();zoom(wh.P,Math.exp(Math.max(-60,Math.min(60,e.deltaY))*.0035))},{passive:false});
  let off=new Set(),bare=false,an=null;
- function vis(){off=new Set([...OFF,...gone]);if(an)for(const id of an.ids)off.add(id);OP.visible=!!lay.op&&view==='T';for(const e of EK)e.visible=!!lay.ek&&view==='T';if(bare)for(const h of'ABCD')for(const p of G[h].R)if(p.name[0]!=='#'&&!/gönye/i.test((marks[p.id]||{}).t||'')&&(p.lo[1]>.632||p.up[1]>.66)&&!/Elektrik/.test((marks[p.id]||{}).t||''))off.add(p.id);
+ function vis(){off=new Set([...OFF,...gone]);if(an)for(const id of an.ids)off.add(id);OP.visible=!!lay.op&&view==='T';PBT.visible=view==='T'&&!off.has('S12');for(const e of EK)e.visible=!!lay.ek&&view==='T';if(bare)for(const h of'ABCD')for(const p of G[h].R)if(p.name[0]!=='#'&&!/gönye/i.test((marks[p.id]||{}).t||'')&&(p.lo[1]>.632||p.up[1]>.66)&&!/Elektrik/.test((marks[p.id]||{}).t||''))off.add(p.id);
   for(const k in L)if(!lay[k]||(k==='pano'&&view!=='T'))for(const id of L[k])off.add(id);
   for(const h in G){const{me,R}=G[h],x=me.geometry.index,F=me.userData.F0;x.array.set(F);for(const p of R)if(off.has(p.id))x.array.fill(0,p.s,p.s+p.n);x.needsUpdate=true}for(const h in ST)ST[h].visible=!!lay.kutu&&!off.has(ST[h].userData.id)&&(view==='T'||h===view||!solo);dirty=1}
  const quiet=t=>t==='Elektrik kutusu',tint=t=>/^X /.test(t)?[/dayama/.test(t)?120:30,/dayama/.test(t)?175:100,235]:/^Y /.test(t)?[/dayama/.test(t)?125:20,/dayama/.test(t)?215:160,/dayama/.test(t)?130:70]:/bıçağı/.test(t)?[208,66,52]:/^Isıtıcı/.test(t)?[178,112,60]:/^Klavuz/.test(t)?[52,160,168]:/laması$/.test(t)?[242,106,27]:/^Renk/.test(t)?[232,176,60]:/^Sabit/.test(t)?[150,160,172]:/^Hareketli plaka/.test(t)?[140,112,176]:/^Hareketli/.test(t)?[186,160,214]:[165,120,200];
@@ -1396,7 +1421,7 @@ function start(){
   $('map').innerHTML=`<svg viewBox="0 0 102 96" role="img" aria-label="Üstten görünüş, seçili ${NAME[view]||''}"><path d="M84 6V72M${at.C[0]} 6V72M6 56H92M6 22H92" stroke="var(--teal)" stroke-width="4" opacity=".55"/>${Object.entries(at).map(([k,[x,y]])=>`<g data-v="${k}"><circle cx="${x}" cy="${y}" r="10" fill="${k===view?'#f26a1b':'#ffd21a'}" stroke="#111" stroke-width="${k===view?2:1}"/><text x="${x}" y="${y+4.5}" text-anchor="middle" font-size="12" font-weight="700" fill="#111">${NO[k]}</text></g>`).join('')}<g font-size="10" font-weight="700" fill="var(--ink)" text-anchor="middle" style="pointer-events:none"><text x="${at.C[0]+(at.C[0]>40?-1:12)}" y="48">Y2</text><text x="73" y="48">Y1</text><text x="${(at.C[0]+84)/2}" y="68">X</text></g><text x="51" y="92" text-anchor="middle" font-size="12" fill="var(--ink)">Operatör</text></svg>`}
  $('map').onclick=e=>{const g=e.target.closest('g[data-v]');if(!g)return;const a=!!an;if(a)adjOff();show(g.dataset.v);if(a)adj()};
  // etiketler
- let ch=[];function chips(){for(const c of ch)c.e.remove();ch=[];const tek=new Set();for(const id in marks){const p=PT[id];if(!p||gone.includes(id)||(view==='T'||p.h!==view)||quiet(marks[id].t)||/dayama|plaka|tabla|kalıp|bıçağı/i.test(marks[id].t))continue;/* conta baskının dörtlü parçalarında yazılar üst üste binmesin */if(/^Conta/.test(marks[id].t)){if(/seçici/.test(marks[id].t)||tek.has(marks[id].t))continue;tek.add(marks[id].t)}const e=document.createElement('div');e.className='tg';e.textContent=marks[id].t||sh(id);e.style.background=/^X /.test(marks[id].t)?'#1b56b8':/^Y /.test(marks[id].t)?'#157a43':'#6d4596';$('labels').append(e);ch.push({e,p})}dirty=1}
+ let ch=[];function chips(){for(const c of ch)c.e.remove();ch=[];dirty=1;return;/* parça adları modelin üstünde gösterilmez, dokununca kartta yazar */const tek=new Set();for(const id in marks){const p=PT[id];if(!p||gone.includes(id)||(view==='T'||p.h!==view)||quiet(marks[id].t)||/dayama|plaka|tabla|kalıp|bıçağı/i.test(marks[id].t))continue;/* conta baskının dörtlü parçalarında yazılar üst üste binmesin */if(/^Conta/.test(marks[id].t)){if(/seçici/.test(marks[id].t)||tek.has(marks[id].t))continue;tek.add(marks[id].t)}const e=document.createElement('div');e.className='tg';e.textContent=marks[id].t||sh(id);e.style.background=/^X /.test(marks[id].t)?'#1b56b8':/^Y /.test(marks[id].t)?'#157a43':'#6d4596';$('labels').append(e);ch.push({e,p})}dirty=1}
  const V=new T.Vector3();function place(e,x,y,z,o){V.set(x,y,z).applyMatrix4(o.matrixWorld).project(cam);const w=box.clientWidth,h=box.clientHeight;e.style.visibility=V.z<1?'':'hidden';e.style.transform=`translate(${(V.x+1)/2*w}px,${(1-V.y)/2*h}px) translate(-50%,-50%)`}
  function labels(){for(const c of ch)place(c.e,...c.p.m,G[c.p.h].me)}
  // seçim
@@ -1406,7 +1431,7 @@ function start(){
  function byName(){const o={};for(const i in marks){const p=PT[i],t=marks[i].t;if(!p||!t||gone.includes(i)||OFF.has(i)||(view!=='T'&&p.h!==view))continue;(o[t]=o[t]||[]).push(i)}return o}
  function plist(){const o=byName();$('plist').classList.toggle('hid',!pOpen||sel.length===1);$('plist').replaceChildren(...Object.keys(o).sort((a,b)=>a.localeCompare(b,'tr')).map(t=>{const b=document.createElement('button');b.textContent=t;b.className=t===pSel?'on':'';b.setAttribute('aria-pressed',t===pSel);b.onclick=()=>{if(t===pSel)return pick([]);const L=byName()[t]||[];pick(L,t);$('pan').scrollTop=0};return b}))}
  // seçilen parça 3D'de küçük kartta yazar; düzenleme Ayarlar sayfasında
- function kart(){const n=sel.length;$('kart').classList.toggle('hid',!n);if(!n)return;const p=PT[sel[0]],t=(marks[p.id]||{}).t;$('kart').querySelector('b').textContent=n>1?pSel:t||lbl(p.name);$('kart').querySelector('span').textContent=n>1?n+' parça':'';const o=$('mode');if(o.offsetHeight)$('kart').style.top=o.offsetTop+o.offsetHeight+8+'px';else $('kart').style.top='58px'}
+ function kart(){const n=sel.length;$('kart').classList.toggle('hid',!n);if(!n)return;const p=PT[sel[0]],t=(marks[p.id]||{}).t;$('kart').querySelector('b').textContent=n>1?pSel:t||lbl(p.name);$('kart').querySelector('span').textContent=n>1?n+' parça':t?lbl(p.name):'';const o=$('mode');if(o.offsetHeight)$('kart').style.top=o.offsetTop+o.offsetHeight+8+'px';else $('kart').style.top='58px'}
  function pick(ids,nm){pick1(ids,nm);kart()}
  function pick1(ids,nm){for(const m of his){m.parent.remove(m);m.geometry.dispose()}his=[];sel=ids;dirty=1;pSel=nm||'';const thru=!!nm;$('labels').classList.toggle('hid',thru);
   for(const id of ids){const p=PT[id],m=G[p.h].me,g=new T.BufferGeometry();g.setAttribute('position',m.geometry.attributes.position);g.setIndex(new T.BufferAttribute(m.userData.F0.slice(p.s,p.s+p.n),1));const o=new T.Mesh(g,thru?hotX:hot);if(thru)o.renderOrder=9;o.frustumCulled=false;m.parent.add(o);his.push(o)}
@@ -1580,7 +1605,9 @@ function start(){
  $('back').onclick=()=>{const b=$('back');b.classList.add('hid');sayfa(false);window.dkOps.show(b.dataset.to||'o')};
  // servis rehberi: adları verilen parçaları bütün kafalarda turuncu göster
  const isaretle=L=>{sayfa(false);pOpen=false;show('A');pick(Object.keys(BASE).filter(i=>i[0]==='A'&&L.includes(BASE[i])&&PT[i]&&!gone.includes(i)&&!OFF.has(i)),L.join(' ve '))};
- window.dk={mini:miniAc,adimGit,genel:()=>view==='T'&&!an&&!!lay.pano,openAdj,isaretle,PL,KL,RN,CU,CS,SE,setPK,get an(){return an},pick,show,focus,G,PT,marks,cam,ctl,cast,area};
+  // 3D ekranına geçince eski görüntü bir an bile kalmasın: aynı anda yeniden çiz
+ const tazele=()=>{miniOff();size();ren.render(scene,cam);dirty=1};
+ window.dk={tazele,mini:miniAc,adimGit,genel:()=>view==='T'&&!an&&!!lay.pano,openAdj,isaretle,PL,KL,RN,CU,CS,SE,setPK,get an(){return an},pick,show,focus,G,PT,marks,cam,ctl,cast,area};
 }
 setTimeout(()=>{try{if(!T||!window.DK)throw 0;start()}catch(e){console.error(e);window.dkYok=1;window.dkOps&&window.dkOps.mini();$('load').textContent='3D model açılamadı. Sayfayı yenile veya başka bir tarayıcıda dene.'}},30);
 }</script>
@@ -1937,7 +1964,7 @@ $('ops').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if(d.don!==undefined){const r=D.reverse(D.totals(log(),d.don||undefined));if(!r.length)return;return fresh('a0',{moves:r})}
  if(d.del){if(ask!==d.del){ask=d.del;const y=$('ops').scrollTop;render();$('ops').scrollTop=y;return}ask='';del('kayitlar',d.del);render()}});
 // ana geçiş
-function show(on){const k=on===true?'o':on||'3',B=document.body.classList;B.toggle('ops',k!=='3');B.toggle('srv',k==='s');for(const b of $('main').children)b.classList.toggle('on',b.dataset.m===k);wr('dk540-ekran',k);if(k==='o')render();if(k==='s'&&window.dkServis)window.dkServis.ac()}
+function show(on){const k=on===true?'o':on||'3',B=document.body.classList;B.toggle('ops',k!=='3');B.toggle('srv',k==='s');for(const b of $('main').children)b.classList.toggle('on',b.dataset.m===k);wr('dk540-ekran',k);if(k==='3'&&window.dk&&window.dk.tazele)window.dk.tazele();if(k==='o')render();if(k==='s'&&window.dkServis)window.dkServis.ac()}
 $('main').onclick=e=>{const b=e.target.closest('button');if(b){$('back').classList.add('hid');show(b.dataset.m)}};window.dkOps={mini,show,S,D,esc,uid,rd,wr,put,del,all,M,machines,etiket,firma,log,mv,gun,gunce,aktif,aktifYap,anahtar};
 
 $('otb').innerHTML=['w','h','d'].map(k=>`<button data-go="${k}">${TB[k]}</button>`).join('');
@@ -2056,7 +2083,7 @@ y(){const b=rd('dk540-ai',0);return`${yd?geri('Sohbete dön','s'):fid?geri('Arı
  <details><summary>Konuyu unutur mu?</summary><p>Aynı sohbette unutmaz. Her mesajda konuşmanın devamı ve servis kayıtları birlikte gider. “Düzeldi, kaydet” ile yazdığın iş sonraki sohbetlere de eklenir.</p></details>
  <details><summary>Neler gönderilir?</summary><p>Yazdıkların ve servis kayıtlarında yapılan işler. Makinayı “Aktif” yaptıysan ölçü ve ayarları da gider. Müşteri adı ve seri no eklenmez. Google, ücretsiz kullanımda gönderilenleri kendi ürünlerini geliştirmek için kullanabilir; soruna müşteri adı yazma.</p></details>
  <details><summary>Anahtarım güvende mi?</summary><p>Yalnız bu telefonda saklanır, Google’dan başka yere gönderilmez. Kimseyle paylaşma, GitHub’a yazma. Arkadaşların kendi anahtarını alsın.</p></details>
- <details><summary>Her dediğine güvenebilir miyim?</summary><p>Hayır, yanılabilir. Sentil ve ofset hesabını ona yaptırma; onu İşlemler hesaplar.</p></details>${b?'<button class="sg" data-kes="1">Bağlantıyı kapat (anahtarı siler)</button>':''}<p class="nt">Sürüm 41</p>`},
+ <details><summary>Her dediğine güvenebilir miyim?</summary><p>Hayır, yanılabilir. Sentil ve ofset hesabını ona yaptırma; onu İşlemler hesaplar.</p></details>${b?'<button class="sg" data-kes="1">Bağlantıyı kapat (anahtarı siler)</button>':''}<p class="nt">Sürüm 42</p>`},
 s(){const f=bul(fid);return`<div class="sust"><div class="sbas">${fid?geri('Arızaya dön','f'):''}<h2>Yapay zekaya sor</h2><button class="sg" data-yeni="1" id="syeni">Yeni sohbet</button></div>${O.M()?O.anahtar(1):''}</div><div id="cl" class="cl" role="log" aria-live="polite"></div><p class="res" id="smsg" role="status"></p>
  <div class="yaz"><div class="two" id="shiz"><button data-hiz="Denedim, düzelmedi.">Denedim, düzelmedi</button><button data-git="b">Düzeldi, kaydet</button></div><div class="ysat"><textarea id="st" rows="2" maxlength="1200" aria-label="Mesajın">${esc(soru)}</textarea><button class="pri" id="sgon"></button></div><div class="sbas"><button class="sg" data-kop="1">Soruyu kopyala</button><button class="sg" data-git="y">Nasıl çalışır?</button></div></div>`}
 };
