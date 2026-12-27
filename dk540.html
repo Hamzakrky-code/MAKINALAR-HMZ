@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="tr"><head><meta charset="utf-8"><meta name="surum" content="1798402241"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="tr"><head><meta charset="utf-8"><meta name="surum" content="1798402793"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="DK540"><meta name="theme-color" content="#5a6135"><link rel="manifest" href="dk540.webmanifest"><link rel="apple-touch-icon" href="simge-180.png"><link rel="icon" href="simge-180.png"><title>DK540</title>
 <script>// Yeni dosya yüklendiyse sayfayı kendiliğinden yeniler. Dosyanın başındaki damga (meta "surum") sunucudakiyle karşılaştırılır.
 // Kullanılmaya başlandıysa yarım kalan iş gitmesin diye sorar.
@@ -179,7 +179,7 @@ body.ops.srv #srv{display:flex;flex-direction:column}#stb{display:grid;grid-temp
  <section id="tg" class="hid">
   <div class="chk" id="layers"></div>
   <div class="act"><button id="undo">Geri getir</button><button id="all">Tümünü getir</button></div>
-  <p class="nt" id="gm"></p><ul id="gone"></ul><div class="act"><button onclick="const p=this.parentNode.nextElementSibling;p.textContent='Bakılıyor…';yenileBak().then(t=>p.textContent=t)">Yeni sürüm var mı?</button></div><p class="nt">Sürüm 45</p><p class="nt" id="hatam"></p></section>
+  <p class="nt" id="gm"></p><ul id="gone"></ul><div class="act"><button onclick="const p=this.parentNode.nextElementSibling;p.textContent='Bakılıyor…';yenileBak().then(t=>p.textContent=t)">Yeni sürüm var mı?</button></div><p class="nt">Sürüm 46</p><p class="nt" id="hatam"></p></section>
 </div>
 <script>/**
  * @license
@@ -2089,15 +2089,15 @@ b(){const ilk=bd==='s'&&soh.m[0]?soh.m[0].g.slice(0,90):ara,f=bul(fid),a=f&&sec?
  <button class="big pri" data-kay="1">Kaydet</button><button class="big" data-git="l">Kaydetmeden çık</button><p class="res" id="smsg" role="status"></p><p class="nt">Kaydettiğin iş bir dahaki sefere bu arızada daha önce sorulur.</p>`},
 r(){const q=kok(ara),L=R.filter(r=>(tumu||!r.k)&&(!q.length||puan(q,[r.f,r.y,r.s,r.b,r.i,r.p,r.n].join(' '))===q.length)).sort((a,b)=>a.t<b.t?1:-1),B=benim();
  return`<h2>Servis kayıtları</h2><button class="big pri" data-form="1">+ Servis formu ekle</button><input type="text" id="rq" value="${esc(ara)}" placeholder="Yer, arıza veya iş ara" aria-label="Kayıtlarda ara" autocomplete="off"><label class="cb"><input type="checkbox" id="rt" ${tumu?'checked':''}>Kurulum ve eğitimleri de göster</label><div id="rl">${B.length&&!q.length?`<h3>Senin kayıtların</h3><ul class="skay">${B.map(bkart).join('')}</ul><h3>Raporlardan</h3>`:''}<p class="nt">${L.length} kayıt</p><ul class="skay">${L.map(r=>kart(r)).join('')}</ul></div>`},
-y(){const b=rd('dk540-ai',0);return`${yd?geri('Sohbete dön','s'):fid?geri('Arızaya dön','f'):''}<h2>Yapay zeka sohbeti</h2>
- ${b?'<p class="ok1">Bağlı. Arızayı yazıp sorabilirsin.</p>'+(yd?'':'<button class="big pri" data-git="s">'+(soh.m.length?'Sohbete devam et':'Soru sor')+'</button>')+'<p class="res" id="smsg" role="status"></p>':`<p>Bir kez bağla, sonra hep uygulamanın içinde konuş. Google’ın Gemini’si cevap verir, ücretsizdir.</p>
+y(){const b=(rd('dk540-ai',0)&&rd('dk540-gkey',''));return`${yd?geri('Sohbete dön','s'):fid?geri('Arızaya dön','f'):''}<h2>Yapay zeka sohbeti</h2>
+ ${b?'<p class="ok1">Bağlı. Arızayı yazıp sorabilirsin.</p>'+(yd?'':'<button class="big pri" data-git="s">'+(soh.m.length?'Sohbete devam et':'Soru sor')+'</button>')+'<p class="res" id="smsg" role="status"></p>':`${rd('dk540-ai',0)?'<p class="ek"><b>Anahtar bu telefonda yok.</b> Yedeğe girmediği için geri yükledikten sonra bir kez yeniden yapıştırman gerekiyor.</p>':''}<p>Bir kez bağla, sonra hep uygulamanın içinde konuş. Google’ın Gemini’si cevap verir, ücretsizdir.</p>
  <ol class="how"><li><a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google anahtar sayfasını aç</a> ve Google hesabınla gir.</li><li><b>Create API key</b>’e bas, çıkan anahtarı kopyala.</li><li>Buraya yapıştır, <b>Bağlan</b>’a bas.</li></ol>
  <label class="fi"><span>Anahtar</span><input type="text" id="gk" autocomplete="off" autocapitalize="off" spellcheck="false" style="-webkit-text-security:disc"></label><button class="big pri" data-bag="1">Bağlan</button><p class="res" id="smsg" role="status"></p><button class="big" data-git="${fid?'f':'l'}">Bağlanmadan devam et</button>`}
  <details><summary>Ücret çıkar mı?</summary><p>Google hesabında ödeme bilgisi açmadıkça çıkmaz. Ücretsiz hakkın bir sınırı var: art arda çok sorarsan bir dakika beklemen gerekebilir, günlük hak biterse ertesi gün yenilenir.</p></details>
  <details><summary>Konuyu unutur mu?</summary><p>Aynı sohbette unutmaz. Her mesajda konuşmanın devamı ve servis kayıtları birlikte gider. “Düzeldi, kaydet” ile yazdığın iş sonraki sohbetlere de eklenir.</p></details>
  <details><summary>Neler gönderilir?</summary><p>Yazdıkların ve servis kayıtlarında yapılan işler. Makinayı “Aktif” yaptıysan ölçü ve ayarları da gider. Müşteri adı ve seri no eklenmez. Google, ücretsiz kullanımda gönderilenleri kendi ürünlerini geliştirmek için kullanabilir; soruna müşteri adı yazma. Servis formu eklerken de, kırpıp karaladıktan sonra kalan fotoğraf gider.</p></details>
  <details><summary>Anahtarım güvende mi?</summary><p>Yalnız bu telefonda saklanır, Google’dan başka yere gönderilmez. Kimseyle paylaşma, GitHub’a yazma. Arkadaşların kendi anahtarını alsın.</p></details>
- <details><summary>Her dediğine güvenebilir miyim?</summary><p>Hayır, yanılabilir. Sentil ve ofset hesabını ona yaptırma; onu İşlemler hesaplar.</p></details>${b?'<button class="sg" data-kes="1">Bağlantıyı kapat (anahtarı siler)</button>':''}<p class="nt">Sürüm 45</p>`},
+ <details><summary>Her dediğine güvenebilir miyim?</summary><p>Hayır, yanılabilir. Sentil ve ofset hesabını ona yaptırma; onu İşlemler hesaplar.</p></details>${b?'<button class="sg" data-kes="1">Bağlantıyı kapat (anahtarı siler)</button>':''}<p class="nt">Sürüm 46</p>`},
 s(){const f=bul(fid);return`<div class="sust"><div class="sbas">${fid?geri('Arızaya dön','f'):''}<h2>Yapay zekaya sor</h2><button class="sg" data-yeni="1" id="syeni">Yeni sohbet</button></div>${O.M()?O.anahtar(1):''}</div><div id="cl" class="cl" role="log" aria-live="polite"></div><p class="res" id="smsg" role="status"></p>
  <div class="yaz"><div class="two" id="shiz"><button data-hiz="Denedim, düzelmedi.">Denedim, düzelmedi</button><button data-git="b">Düzeldi, kaydet</button></div><div class="ysat"><textarea id="st" rows="2" maxlength="1200" aria-label="Mesajın">${esc(soru)}</textarea><button class="pri" id="sgon"></button></div><div class="sbas"><button class="sg" data-kop="1">Soruyu kopyala</button><button class="sg" data-git="y">Nasıl çalışır?</button></div></div>`}
 };
@@ -2113,7 +2113,7 @@ addEventListener('popstate',e=>{const t=e.state;ek=t&&t.ek?t.ek:'l';fid=t&&t.fid
 function git(k){if(k==='y')yd=ek==='s'?'s':ek==='y'?yd:'';if(k==='l'){fid='';atla=[];sec='';if(ek!=='f'&&ek!=='l')ara=''}if(k==='r'||(k==='l'&&ek==='r'))ara='';if(k==='b'&&ek!=='f')sec='';if(k==='b')bd=ek;const es=ek;ek=k;if(es!==k||k==='f')izle();ciz()}
 const msg=(t,bad)=>{const e=$('smsg');if(e){e.textContent=t;e.className='res'+(bad?' bad':'');e.scrollIntoView({block:'nearest'})}};
 // ---- soru metni (müşteri adı ve seri no konmaz) ----
-function metin(kisa,ilk){const f=bul(fid),q=(ilk!==undefined?ilk:soh.m.length?soh.m[0].g:$('st')?$('st').value:soru).trim(),tx=[q,f&&f.t].filter(Boolean).join(' '),k=kok(tx),iz=f?new Set(kay(f).map(r=>r.id)):new Set();
+function metin(kisa,ilk){const f=bul(fid),q=(ilk!==undefined?ilk:soh.m.length?soh.m[0].g:(box.querySelector('textarea#st')||{value:soru||''}).value).trim(),tx=[q,f&&f.t].filter(Boolean).join(' '),k=kok(tx),iz=f?new Set(kay(f).map(r=>r.id)):new Set();
  let L=R.filter(r=>!r.k||r.n||/arızalı|değişti/.test(r.i)).map(r=>[r,(iz.has(r.id)?5:0)+puan(k,[r.b,r.i,r.n].join(' '))]).sort((a,b)=>b[1]-a[1]);if(kisa)L=L.filter(x=>x[1]>0).slice(0,8);
  const m=O.aktif()?O.M():null,l=m?[...O.log()].reverse():[],o=[`Yılmaz DK 540 dört kafa PVC kaynak makinasında arıza var.`,`Arıza: ${[f&&f.t,q!==(f&&f.t)&&q].filter(Boolean).join('. ')||'(buraya yaz)'}`];
  if(f&&atla.length)o.push(`Denedim, düzelmedi: ${adimlar(f).filter(a=>atla.includes(a.id)).map(a=>a.t).join('; ')}`);
@@ -2149,7 +2149,7 @@ async function gemini(msgs,o){const key=rd('dk540-gkey','');if(!key)throw{code:'
   finally{clearTimeout(z);o.signal.removeEventListener('abort',dur)}}}
  if(iz.length&&iz.every(x=>x[1]===404))localStorage.removeItem('dk540-gm2');
  const dolu=iz.length&&iz.every(x=>x[1]===429);HT.oz=(dolu?HT.rate_limited:'Google şu an cevap vermiyor. Mesajın kutuda duruyor, biraz sonra yeniden gönder.')+' ('+iz.map(x=>x[0].replace('gemini-','')+': '+x[1]).join(', ')+')';throw{code:'oz'}}finally{clearInterval(say)}}
-window.dkGemini=gemini;window.dkR1=R1;window.dkHT=HT;
+window.dkGemini=gemini;window.dkYz=()=>git('y');window.dkR1=R1;window.dkHT=HT;
 async function baglan(){return rd('dk540-gkey','')?gemini:undefined}
 async function sorSimdi(hazir){if(ac)return;const e=$('st'),f=bul(fid),t=hazir||e.value.trim()||(!soh.m.length&&f?f.t:'');if(!t){msg('Önce mesajını yaz.',1);e.focus();return}
  const S=soh,c=ac=new AbortController;let son='';if(!S.m.length){S.fid=fid;S.atla=[...atla]}const mk=O.aktif()?O.M().id:'',dg=S.m.length&&S.mk!==mk;S.mk=mk;
@@ -2164,7 +2164,7 @@ async function sorSimdi(hazir){if(ac)return;const e=$('st'),f=bul(fid),t=hazir||
 function goster3d(a){O.show('3');const d=window.dk;if(!d)return;$('back').textContent='Servise dön';$('back').dataset.to='s';$('back').classList.remove('hid');d.isaretle(a.m)}
 // üstteki sabit sekmeler: yapay zeka bağlıysa doğrudan sohbet açılır, arızadayken o arızayla başlar
 const sohAc=()=>{if(ek==='f'){if(soh.fid!==fid||!soh.m.length){sohY();soru=''}}else if(soh.m.length){fid=soh.fid;atla=[...soh.atla]}else sohY();git('s')};
-$('stb').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.sek;if(k!=='y')return git(k);if(ek==='s')return;if(rd('dk540-ai',0))return sohAc();git('y')};
+$('stb').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.sek;if(k!=='y')return git(k);if(ek==='s')return;if((rd('dk540-ai',0)&&rd('dk540-gkey','')))return sohAc();git('y')};
 box.onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,f=bul(fid);
  if(d.f){fid=d.f;atla=[];sec='';return git('f')}
  if(d.git){if(d.git==='s'&&ek==='y'){don='y';if(soh.m.length){fid=soh.fid;atla=[...soh.atla]}else if(!yd)sohY()}if(d.git==='b'&&ek!=='f')sec='';if(d.git==='b'&&ek==='f')sec='';return git(d.git)}
@@ -2174,7 +2174,7 @@ box.onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.datase
  if(d.p3)return goster3d(adimlar(f).find(x=>!atla.includes(x.id)));
  if(d.isl)return O.show('o');
  if(d.kop)return kopya();
- if(d.sor){if(d.sor==='2'){fid='';atla=[];sohY();soru=ara}else if(soh.fid!==fid||!soh.m.length){sohY();soru=''}don=ek;return git(rd('dk540-ai',0)?'s':'y')}
+ if(d.sor){if(d.sor==='2'){fid='';atla=[];sohY();soru=ara}else if(soh.fid!==fid||!soh.m.length){sohY();soru=''}don=ek;return git((rd('dk540-ai',0)&&rd('dk540-gkey',''))?'s':'y')}
  if(d.bag){const k=$('gk').value.trim();if(!/^\S{20,}$/.test(k))return msg('Anahtarın tamamını yapıştır.',1);msg('Bağlanıyor…');b.disabled=true;return gModel(k).then(()=>{wr('dk540-gkey',k);gKotu={};wr('dk540-ai',1);if(ek!=='y')return;don=fid?'f':'l';if(!soh.m.length)sohY();git('s')},e=>{b.disabled=false;if(ek==='y')msg(e&&e.code==='key'?'Anahtar kabul edilmedi. Baştan kopyalayıp yapıştır.':e&&e.code?'Google şu an cevap vermiyor. Biraz sonra dene.':'Bağlanılamadı. İnterneti kontrol et.',1)})}
  if(d.kes){wr('dk540-ai',0);wr('dk540-gkey','');return ciz()}
  if(d.aktif){O.aktifYap();const t=document.createElement('div');t.innerHTML=O.anahtar(1);b.replaceWith(t.firstChild);return}
@@ -2238,7 +2238,7 @@ async function oku1(resim,c){let o=null,hata='';for(let d=0;d<2&&!o;d++){try{con
  const k={...bosK(),resim};if(o){for(const a of AL)k.v[a]=met(o[a]);k.model=met(o.model,60);k.sup=(Array.isArray(o.supheli)?o.supheli:[]).filter(a=>AL.includes(a));k.kur=o.kurulum===true;k.fid=FL.some(f=>f.id===o.ariza)?o.ariza:'';if(!/^\d{4}-\d\d-\d\d$/.test(k.v.tarih)||isNaN(Date.parse(k.v.tarih))){k.v.tarih='';k.sup.push('tarih')}else if(Date.parse(k.v.tarih)>Date.now()+864e5)k.sup.push('tarih');k.durum=k.model?(DK.test(k.model)?'dk':'baska'):'yok'}else{k.v.tarih='';k.hata=hata;k.durum='hata'}return k}
 async function okut(G,yer){const c=ist=new AbortController,t0=Date.now(),sn=setInterval(()=>{const e=$('fsn');if(e)e.textContent=Math.round((Date.now()-t0)/1000)+' saniye oldu'},1000);
  try{for(let i=0;i<G.length;i++){cer('Okunuyor',`<h2>${G.length>1?`${i+1}. form okunuyor (${G.length} form)`:'Form okunuyor'}</h2><p id="fsn">Başladı…</p><p class="nt">Bitene kadar bu sayfada kal.</p><p class="res" id="fmsg" role="status"></p>`);const k=await oku1(G[i],c);if(!k||c.signal.aborted)return;if(yer===undefined)Q.push(k);else Q[yer]=k}}finally{clearInterval(sn);if(ist===c)ist=null}sirada()}
-function gonder(){if(!rd('dk540-gkey',''))return say('Yapay zeka bağlı değil. Servis › Yapay zeka sayfasından anahtarını bağla ya da elle yaz.',1);const tek=F.length>1&&$('ftek')&&$('ftek').checked,url=f=>f.c.toDataURL('image/jpeg',.86);const G=tek?[F.map(url)]:F.map(f=>[url(f)]);Q=[];qi=0;son={ek:0,el:[],zat:0};okut(G)}
+function gonder(){if(!rd('dk540-gkey','')){const m=$('fmsg');m.className='res bad';m.innerHTML='Yapay zeka bağlı değil, bu telefonda anahtar yok. <button data-x="yz">Anahtarı bağla</button>';m.scrollIntoView({block:'center'});return}const tek=F.length>1&&$('ftek')&&$('ftek').checked,url=f=>f.c.toDataURL('image/jpeg',.86);const G=tek?[F.map(url)]:F.map(f=>[url(f)]);Q=[];qi=0;son={ek:0,el:[],zat:0};okut(G)}
 function sirada(){const k=Q[qi];if(!k)return bitti();const r=k.resim.length?`<details class="fres"${k.durum==='dk'?'':' open'}><summary>Fotoğrafa bak</summary>${k.resim.map(u=>`<img src="${u}" alt="Gönderdiğin form">`).join('')}</details>`:'',bas=Q.length>1?`Form ${qi+1} / ${Q.length}`:'Okunanlar';
  if(k.durum==='baska')return cer(bas,`<div class="ver2"><h2>Bu form DK 540 için değil</h2><p>Formda yazan makina: <b>${esc(k.model)}</b>. Eklenmedi.</p></div>${r}<button class="big pri" data-x="ele">${qi<Q.length-1?'Sıradaki form':'Tamam'}</button><button class="big" data-x="aslinda">Yanlış okundu, bu DK 540</button>`);
  if(k.durum==='yok')return cer(bas,`<h2>Bu form DK 540 için mi?</h2><p>Makina modeli formda okunamadı.</p>${r}<button class="big pri" data-x="aslinda">Evet, DK 540</button><button class="big" data-x="ele">Hayır, başka makina</button>`);
@@ -2260,7 +2260,7 @@ K.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;c
  else if(x==='don'){const c=F[ix].c;yeniC(c.height,c.width,(q,n)=>{q.translate(n.width,0);q.rotate(Math.PI/2);q.drawImage(c,0,0)})}
  else if(x==='uyg'){const c=F[ix].c,k=kr;yeniC(k.w,k.h,q=>q.drawImage(c,-Math.round(k.x),-Math.round(k.y)));kr={x:0,y:0,w:F[ix].c.width,h:F[ix].c.height};cerceve();say('Kırpıldı. Kalan özel bilgi varsa Karala ile kapat.')}
  else if(x==='geri'){const f=F[ix];if(f.g.length){f.c=f.g.pop();kr=null;tuval()}}
- else if(x==='sira'){ix++;mod='kirp';duzenle()}else if(x==='gon')gonder();
+ else if(x==='sira'){ix++;mod='kirp';duzenle()}else if(x==='gon')gonder();else if(x==='yz'){kapat();setTimeout(()=>window.dkYz(),150)}
  else if(x==='ele'){son.el.push(Q[qi].model||'başka makina');qi++;sirada()}else if(x==='aslinda'){Q[qi].durum='dk';sirada()}else if(x==='tekrar')okut([Q[qi].resim],qi);else if(x==='atla'){qi++;sirada()}else if(x==='kay')kay();else if(x==='yine')kay(1)});
 K.addEventListener('change',e=>{const t=e.target;if(t.id==='fcek'||t.id==='fgal'){const L=[...t.files];t.value='';al(L)}});K.addEventListener('input',e=>{if(e.target.id==='fkk')kal=+e.target.value});
 addEventListener('resize',()=>{if($('fcv')&&F[ix])tuval()});
@@ -2270,7 +2270,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-form],[dat
 window.dkForm={say:()=>Object.keys(oku()).length}})();
 </script>
 <script>// Yedek al / geri yükle (yalnız GitHub sürümü). Gemini anahtarı yedeğe girmez.
-(()=>{const HARIC=/^dk540-(gkey|gm2|giyi|geri|ekran|yedekts|yuklendi)$|^dk540-(adim|taslak)-/,al=k=>{try{return localStorage.getItem(k)}catch(e){return null}},js=t=>{try{return JSON.parse(t)}catch(e){return null}},nesne=o=>!!o&&typeof o==='object'&&!Array.isArray(o);
+(()=>{const HARIC=/^dk540-(gkey|ai|gm2|giyi|geri|ekran|yedekts|yuklendi)$|^dk540-(adim|taslak)-/,al=k=>{try{return localStorage.getItem(k)}catch(e){return null}},js=t=>{try{return JSON.parse(t)}catch(e){return null}},nesne=o=>!!o&&typeof o==='object'&&!Array.isArray(o);
 const KOL=['makinalar','kayitlar','arizalar'],canli=(db,k)=>Object.values(nesne(db)&&nesne(db[k])?db[k]:{}).filter(o=>nesne(o)&&!o.x&&nesne(o.d)),db=()=>js(al('dk540-db'))||{},sv=t=>{const o=js(t);return nesne(o)?Object.values(o).filter(nesne).length:0},say=(d,t=al('dk540-servisler'))=>`${canli(d,'makinalar').length} makina, ${canli(d,'kayitlar').length} işlem kaydı`+(canli(d,'arizalar').length?`, ${canli(d,'arizalar').length} arıza`:'')+(sv(t)?`, ${sv(t)} servis formu`:'');
 const uyg=()=>navigator.standalone===true||matchMedia('(display-mode: standalone)').matches,ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(/Mac/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
 const tarih=t=>new Date(t).toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric'}),e2=t=>String(t).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
