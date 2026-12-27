@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="tr"><head><meta charset="utf-8"><meta name="surum" content="1798364368"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="tr"><head><meta charset="utf-8"><meta name="surum" content="1798367224"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="DK540"><meta name="theme-color" content="#5a6135"><link rel="manifest" href="dk540.webmanifest"><link rel="apple-touch-icon" href="simge-180.png"><link rel="icon" href="simge-180.png"><title>DK540</title>
 <script>// Yeni dosya yüklendiyse sayfayı kendiliğinden yeniler. Dosyanın başındaki damga (meta "surum") sunucudakiyle karşılaştırılır.
 // Kullanılmaya başlandıysa yarım kalan iş gitmesin diye sorar.
@@ -174,7 +174,7 @@ body.ops.srv #srv{display:flex;flex-direction:column}#stb{display:grid;grid-temp
  <section id="tg" class="hid">
   <div class="chk" id="layers"></div>
   <div class="act"><button id="undo">Geri getir</button><button id="all">Tümünü getir</button></div>
-  <p class="nt" id="gm"></p><ul id="gone"></ul><div class="act"><button onclick="const p=this.parentNode.nextElementSibling;p.textContent='Bakılıyor…';yenileBak().then(t=>p.textContent=t)">Yeni sürüm var mı?</button></div><p class="nt">Sürüm 38</p></section>
+  <p class="nt" id="gm"></p><ul id="gone"></ul><div class="act"><button onclick="const p=this.parentNode.nextElementSibling;p.textContent='Bakılıyor…';yenileBak().then(t=>p.textContent=t)">Yeni sürüm var mı?</button></div><p class="nt">Sürüm 39</p></section>
 </div>
 <script>/**
  * @license
@@ -1615,7 +1615,8 @@ function learn(log,on=root.DKE&&root.DKE.on){const o={},P=pairs(log).filter(q=>q
  return o}
 // diğer makinaların kayıtlarından ortalama etki
 function ortak(logs){const o={};for(const l of['X','Y','K']){let s=0,w=0,n=0;for(const L of logs){const q=learn(L,null)[l];if(!q.n)continue;const k=Math.min(q.n,5);s+=q.g*k;w+=k;n++}if(n)o[l]={g:s/w,n}}return o}
-function gains(m,L){return{X:{g:L.X.g,c:L.Y.yan},Y:{g:L.Y.g,c:L.X.yan}}}
+// Sabit kural (Hamza): 1 mm fark, karşılıklı iki kafaya 0,50 + 0,50. Eski kayıtlardan öğrenilen katsayı sentile karıştırılmaz
+function gains(){return{X:{g:1,c:0},Y:{g:1,c:0}}}
 function effect(moves,m,G){const d={X1:0,Y1:0,X2:0,Y2:0};for(const v of moves){const mp=m.map[v.ax];d[edge(v.h,mp.e)]+=mp.s*G[v.ax].g*v.mm;d[edge(v.h,mp.e==='X'?'Y':'X')]+=G[v.ax].c*v.mm}return d}
 function solve(er,f,m,G,skip){const share=[.5,.5],axFor={X:'X',Y:'Y'}; // düzeltme kenarın iki kafasına her zaman eşit bölünür
  let M=[];for(let i=0;i<12;i++){const cr={X1:0,Y1:0,X2:0,Y2:0};for(const v of M)cr[edge(v.h,m.map[v.ax].e==='X'?'Y':'X')]+=G[v.ax].c*v.mm;const N=[];for(const k of KE){if(!er[k]||skip.has(k))continue;const out=Math.abs(er[k].g)>m.tol,tot=er[k].g+cr[k];if(!out&&Math.abs(tot)<=m.tol)continue;const ax=axFor[k[0]];E[k].forEach((h,j)=>{const mm=-tot*share[j]/(m.map[ax].s*G[ax].g);if(Math.abs(mm)>.001)N.push({h,ax,mm,k})})}M=N}
@@ -1630,27 +1631,25 @@ function solveK(er,m,G,skip,C,Kg){const at=new Set(),on=new Set(KE.filter(k=>er[
 function analyze(m,log,id){const L=sorted(log),i=L.findIndex(x=>x.id===id),f=L[i],past=L.slice(0,i+1),er=errors(f,m),F=[],add=(d,t,s)=>F.push({d,t,s});// d: hata | uyari | bilgi | iyi
  const out=KE.filter(k=>er[k]&&Math.abs(er[k].e)>m.tol),gout=KE.filter(k=>er[k]&&Math.abs(er[k].g)>m.tol),skip=new Set();let stop='';
  for(const k of KE)if(er[k]&&er[k].cut!==null&&Math.abs(er[k].cut)>.2)add(Math.abs(er[k].cut)>m.tol?'hata':'uyari',`${k} kesimi ${sgn(er[k].cut)} mm hatalı`,'Bu pay gönyeyle düzeltilmez, kesim makinasını düzelt. Öneride ayrıldı.');
- const Pq=pairs(past),q=Pq[Pq.length-1];let pred=null;const Ln=learn(L.slice(0,i+1)),G=gains(m,Ln);
+ const Pq=pairs(past),q=Pq[Pq.length-1];let pred=null;const G=gains();
  if(q&&q.f===f){if(q.a.length&&!q.cal)add('uyari','Gönye ayarından sonra kalibrasyon yazılmamış','Bu çerçeve öğrenme hesabına katılmadı. Ekseni kalibre edip yeni çerçeve kaynat.');
-  if(q.a.length&&q.cal)pred=effect(q.a,m,gains(m,learn(L.slice(0,i))))}
+  if(q.a.length&&q.cal)pred=effect(q.a,m,gains())}
  if(num(f.d14)&&num(f.d23)){const d=r2(f.d14-f.d23);if(Math.abs(d)>m.tol)add('uyari',`Diyagonal farkı ${fmt(Math.abs(d))} mm`,(f.kose&&Object.values(f.kose).some(x=>x&&x.mm>m.kay)?'Önce kayık köşeyi düzelt, sonra diyagonali tekrar ölç.':'Çerçeve gönyesinde değil. Köşe açılarına ve kafa paralelliğine bak.'))}
  const KN=(h,a)=>a==='X'?(h%2?'X1':'X2'):(h<3?'Y1':'Y2'),bl=c=>c&&c.yon!=='yukari'&&(c.dis==='X'||c.dis==='Y');
  const pf=[...past].reverse().find(x=>x.t==='f'&&x!==f);for(const h of H){const c=f.kose&&f.kose[h];if(!c||!num(c.mm)||c.mm<=0)continue;const o=pf&&pf.kose&&pf.kose[h],ol=o&&num(o.mm)?o.mm:null,was=ol!==null?` Önceki: ${fmt(ol)} mm.`:'';if(c.mm>m.kay)add('hata',`${h}. köşede ${fmt(c.mm)} mm kayıklık`,(c.yon==='yukari'?'Yükseklik farkı: kalıp yüksekliği, alt dayama, üst baskı ve profil desteğine bak.':(bl(c)?`${KN(h,c.dis)} dışarıda, ${KN(h,c.dis==='X'?'Y':'X')} içeride.`:'Hangi profilin dışarıda olduğu yazılmadığı için ayar hesaplanmadı.'))+was);if(ol!==null&&c.mm-ol>.1)add('uyari',`${h}. köşe kötüleşti`,`${fmt(ol)} → ${fmt(c.mm)} mm. Son ayar köşeyi bozmuş olabilir.`);}
  for(const k of KE){const u=f.uc&&f.uc[k];if(u&&num(u[0])&&num(u[1])&&Math.abs(u[0]-u[1])>.3)add('bilgi',`${k} iki ucu farklı erimiş`,`${E[k][0]}. köşe ${fmt(u[0])}, ${E[k][1]}. köşe ${fmt(u[1])} mm. Baskıya ve sıcaklığa da bak.`)}
  // kayık köşe hesabı
- const C={},Kn=Ln.K;for(const h of H){const c=isaretli(f,h);if(c===null||Math.abs(c)<=m.kay)continue;C[h]=Kn.g<0&&Kn.n<2?c/2:c}
- if(Object.keys(C).length&&Kn.n&&Math.abs(Kn.g)<.3){for(const h in C)delete C[h];add('hata','Kayıklık gönye ayarıyla değişmiyor','Önceki ayarlar köşeyi oynatmadı. Gönye yerine kesim açısına, baskıya ve kalıba bak.')}
- const kv=Object.keys(C).length>0,Kg=Math.sign(Kn.g||1)*Math.max(.4,Math.abs(Kn.g));
- if(kv&&!stop){if(!Kn.n)add('uyari','Bu makinada ilk kayıklık ayarı','Yeni çerçevede aynı köşeyi yine ölç, düzeldiyse 0 yaz. Program yönü ve miktarı ona göre düzeltir.');else if(Kn.g<0)add('uyari','Bu makinada kayıklık ters yöne tepki verdi','Hesap kayıtlara göre ters çevrildi, emin olmak için önce yarısı verildi. Köşenin doğru tarif edildiğine bak.')}
+ const C={};for(const h of H){const c=isaretli(f,h);if(c===null||Math.abs(c)<=m.kay)continue;C[h]=c}
+ const kv=Object.keys(C).length>0,Kg=1;
  let moves=stop?[]:kv?solveK(er,m,G,skip,C,Kg):gout.length?solve(er,f,m,G,skip):[];
  if(!out.length&&!moves.length&&KE.every(k=>er[k]))add('iyi','Bütün kenarlar tolerans içinde','Gönyeye dokunma.');
  const eff=effect(moves,m,G),after={};for(const k of KE)if(er[k])after[k]=r2(er[k].e+eff[k]);
  const kson={};for(const h in C)kson[h]=r2(C[h]+Kg*fark(moves,+h));
- return{f,er,out,gout,F,moves,stop,after,G,Ln,C,kson,neden:moves.length?neden(m,er,gout,skip,C,Ln,moves,after,kson,KN):[]}}
+ return{f,er,out,gout,F,moves,stop,after,G,C,kson,neden:moves.length?neden(m,er,gout,skip,C,moves,after,kson,KN):[]}}
 // önerinin sebebi, düz cümleyle
-function neden(m,er,gout,skip,C,Ln,moves,after,kson,KN){const o=[],on=root.DKE.on||{},et=(l,q)=>Ln[l].n?`Bu makinada ${Ln[l].n} ayardan öğrenildi: ${q(Ln[l].g)}`:on[l]?`Bu makinada henüz ayar kaydı yok. Diğer ${on[l].n} makinanın ortalaması alındı: ${q(Ln[l].g)}`:`Henüz ayar kaydı yok, şöyle alındı: ${q(Ln[l].g)}`;
- for(const l of AX){const L=gout.filter(k=>k[0]===l&&!skip.has(k));if(!L.length)continue;o.push(et(l,g=>`iki kafada toplam 1 mm sentil, ${l} kenarını ${fmt(g)} mm değiştirir.`));if(!Object.keys(C).length)for(const k of L){const v=moves.find(v=>v.k===k);if(v)o.push(`${k}: ${fmt(Math.abs(er[k].g))} mm hata için iki kafaya ${fmt(Math.abs(v.mm))} mm.`)}}
- if(Object.keys(C).length){o.push(et('K',g=>`aynı kafanın iki gönyesi arasındaki 1 mm fark, kayıklığı ${fmt(Math.abs(g))} mm değiştirir.`));for(const h in C)o.push(`${h}. köşede ${KN(+h,C[h]>0?'X':'Y')} ${fmt(Math.abs(C[h]))} mm dışarıda. Beklenen: ${fmt(Math.abs(kson[h]))} mm.`);o.push('Kayık köşe kenar ölçüsünü de değiştirdiği için ikisi birlikte hesaplandı.')}
+function neden(m,er,gout,skip,C,moves,after,kson,KN){const o=[];
+ for(const l of AX){const L=gout.filter(k=>k[0]===l&&!skip.has(k));if(!L.length)continue;if(!Object.keys(C).length)for(const k of L){const v=moves.find(v=>v.k===k);if(v)o.push(`${k}: ${fmt(Math.abs(er[k].g))} mm fark, karşılıklı iki kafaya bölündü: ${fmt(Math.abs(v.mm))} + ${fmt(Math.abs(v.mm))} mm.`)}}
+ if(Object.keys(C).length){for(const h in C)o.push(`${h}. köşede ${KN(+h,C[h]>0?'X':'Y')} ${fmt(Math.abs(C[h]))} mm dışarıda. Beklenen: ${fmt(Math.abs(kson[h]))} mm.`);o.push('Kayık köşe kenar ölçüsünü de değiştirdiği için ikisi birlikte hesaplandı.')}
  const b=KE.filter(k=>er[k]&&Math.abs(after[k]-er[k].e)>=.05);if(b.length)o.push('Ayardan sonra beklenen fark: '+b.map(k=>`${k} ${sgn(after[k])} mm`).join(', ')+'.');return o}
 // ---- hatalı veri kontrolü: {s: engel (1) ya da onay iste (0), a: alanlar, t: açıklama}
 const rk=v=>String(Math.round(v*100)/100).replace('.',',');
@@ -1732,7 +1731,7 @@ const finds=F=>F.length?`<ul class="find">${F.map(x=>`<li class="${x.d}"><b>${es
 // ---- adım adım yardımcı: her ekranda tek iş ----
 let W=0;const lastId=()=>{const L=log(),l=L[L.length-1];return l?l.id:''},wk=()=>'dk540-adim-'+mid,saveW=()=>wr(wk(),W);
 function cur(){const n=D.next(M(),log());return{base:lastId(),scr:{o:'o1',s:'s',a:'a0',k:'k0'}[n.go],ix:0,v:{},done:[],...(n.go==='k'?{axs:need()}:{})}}
-function wz(){if(!W||W.mid!==mid)W={...(rd(wk(),0)||cur()),mid};if(W.base!==lastId()||!SC[W.scr])W={...cur(),mid};if(W.scr[0]==='k'&&!W.axs)W={...W,scr:'k0',ix:0,v:{},axs:need()};return W}
+function wz(){if(!W||W.mid!==mid)W={...(rd(wk(),0)||cur()),mid};if(W.base!==lastId()||!SC[W.scr])W={...cur(),mid};/* başlanmamış ayarı güncel kurala göre yeniden hesapla */if(W.moves&&!W.duz&&!W.on&&W.scr[0]==='a'&&!W.ix&&!(W.done||[]).some(Boolean)&&!W.taze){const l=log().slice(-1)[0];if(l&&l.t==='f'){const y=D.analyze(M(),log(),l.id).moves.map(v=>({h:v.h,ax:v.ax,mm:v.mm}));W=y.length?{...W,moves:y,taze:1}:{...cur(),mid}}}if(W.scr[0]==='k'&&!W.axs)W={...W,scr:'k0',ix:0,v:{},axs:need()};return W}
 const resetW=()=>{W=0;try{localStorage.removeItem(wk())}catch(e){}};
 const to=(scr,x={})=>{W={...wz(),scr,...x};saveW();tab='w';render();$('ops').scrollTop=0},fresh=(scr,x={})=>{W={base:lastId(),mid,ix:0,v:{},done:[],scr,...x};saveW();tab='w';dirty=false;render();$('ops').scrollTop=0};
 const big=(d,t,c='pri')=>`<button class="big ${c}" data-do="${d}">${t}</button>`,ERR='<p id="omsg" class="omsg" role="status"></p>';
@@ -1874,7 +1873,7 @@ const V={
  d(){return `<h2>Diğer işler</h2><div class="menu">${[['mus','Müşteriler','Geçmişi, offseti ve bilgileri. Buradan silebilirsin.']].map(([k,t,x])=>`<button data-do="${k}"><b>${t}</b><small>${x}</small></button>`).join('')}</div>${SARI}${window.dkYedek?window.dkYedek():''}`},
  w(){const m=M();if(!m)return first();if(yeni)return `<h2>Yeni müşteri</h2><p>Her müşterinin ölçüsü, ayarı ve offseti ayrı tutulur.</p>${musteriForm()}${big('yvaz','Vazgeç','')}`;const w=wz();return SC[w.scr](m,w)},
  h(){if(hv&&!firmaMak(hv).length)hv='';if(!hv)return musteriler();const g=hs&&servisler(hv).find(x=>x.no===hs);if(!g||g.m.id!==mid){hs='';return firmaS()}return servisS(g)}};
-function render(){D.on=(o=>Object.keys(o).length?o:null)(D.ortak(machines().filter(x=>x.id!==mid).map(x=>all('kayitlar').filter(y=>y.mid===x.id))));onayK='';const m=M();noM=!m;if(!m&&!(tab==='m'&&formM==='yeni'))tab='w';for(const b of $('otb').children)b.classList.toggle('on',b.dataset.go===(tab==='w'||tab==='h'?tab:'d'));$('otb').classList.toggle('hid',!m||yeni);$('obd').innerHTML=V[tab]();head();if(tab==='w'&&m&&!yeni)calc();mini()}
+function render(){onayK='';const m=M();noM=!m;if(!m&&!(tab==='m'&&formM==='yeni'))tab='w';for(const b of $('otb').children)b.classList.toggle('on',b.dataset.go===(tab==='w'||tab==='h'?tab:'d'));$('otb').classList.toggle('hid',!m||yeni);$('obd').innerHTML=V[tab]();head();if(tab==='w'&&m&&!yeni)calc();mini()}
 function go(t){if(t!==tab){rows=null;formM=''}mGeri='';tab=t;yeni=false;if(t==='h')hv=hs='';hd=null;cAc=0;dirty=false;ask='';render();$('ops').scrollTop=0}
 // kalibrasyon canlı hesap
 function calc(){const m=M(),w=wz(),e=$('kr'),q=$('r-kon');if(e){const k=AL(w)[w.ix],c=axis(m,w,k);e.className='res';if(!c)e.textContent='';else if(c.fark){e.className='res bad';e.textContent=`Ön ve arka ${fmt(Math.abs(c.fark))} mm farklı. Önce bunu düzelteceğiz.`}else{const d=D.r2(c.oku-m.master),far=Math.abs(d)>5;e.className='res'+(far?' bad':'');e.innerHTML=far?`Master ${T(m.master)} mm, sen ${T(c.oku)} yazdın. Rakamı kontrol et.`:num(c.yeni)?`Yeni offset: <b>${T(c.yeni)}</b>`:''}}
@@ -2056,7 +2055,7 @@ y(){const b=rd('dk540-ai',0);return`${yd?geri('Sohbete dön','s'):fid?geri('Arı
  <details><summary>Konuyu unutur mu?</summary><p>Aynı sohbette unutmaz. Her mesajda konuşmanın devamı ve servis kayıtları birlikte gider. “Düzeldi, kaydet” ile yazdığın iş sonraki sohbetlere de eklenir.</p></details>
  <details><summary>Neler gönderilir?</summary><p>Yazdıkların ve servis kayıtlarında yapılan işler. Makinayı “Aktif” yaptıysan ölçü ve ayarları da gider. Müşteri adı ve seri no eklenmez. Google, ücretsiz kullanımda gönderilenleri kendi ürünlerini geliştirmek için kullanabilir; soruna müşteri adı yazma.</p></details>
  <details><summary>Anahtarım güvende mi?</summary><p>Yalnız bu telefonda saklanır, Google’dan başka yere gönderilmez. Kimseyle paylaşma, GitHub’a yazma. Arkadaşların kendi anahtarını alsın.</p></details>
- <details><summary>Her dediğine güvenebilir miyim?</summary><p>Hayır, yanılabilir. Sentil ve ofset hesabını ona yaptırma; onu İşlemler hesaplar.</p></details>${b?'<button class="sg" data-kes="1">Bağlantıyı kapat (anahtarı siler)</button>':''}<p class="nt">Sürüm 38</p>`},
+ <details><summary>Her dediğine güvenebilir miyim?</summary><p>Hayır, yanılabilir. Sentil ve ofset hesabını ona yaptırma; onu İşlemler hesaplar.</p></details>${b?'<button class="sg" data-kes="1">Bağlantıyı kapat (anahtarı siler)</button>':''}<p class="nt">Sürüm 39</p>`},
 s(){const f=bul(fid);return`<div class="sust"><div class="sbas">${fid?geri('Arızaya dön','f'):''}<h2>Yapay zekaya sor</h2><button class="sg" data-yeni="1" id="syeni">Yeni sohbet</button></div>${O.M()?O.anahtar(1):''}</div><div id="cl" class="cl" role="log" aria-live="polite"></div><p class="res" id="smsg" role="status"></p>
  <div class="yaz"><div class="two" id="shiz"><button data-hiz="Denedim, düzelmedi.">Denedim, düzelmedi</button><button data-git="b">Düzeldi, kaydet</button></div><div class="ysat"><textarea id="st" rows="2" maxlength="1200" aria-label="Mesajın">${esc(soru)}</textarea><button class="pri" id="sgon"></button></div><div class="sbas"><button class="sg" data-kop="1">Soruyu kopyala</button><button class="sg" data-git="y">Nasıl çalışır?</button></div></div>`}
 };
