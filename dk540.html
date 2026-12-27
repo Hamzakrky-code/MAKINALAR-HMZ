@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="tr"><head><meta charset="utf-8"><meta name="surum" content="1798370219"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="tr"><head><meta charset="utf-8"><meta name="surum" content="1798400768"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="DK540"><meta name="theme-color" content="#5a6135"><link rel="manifest" href="dk540.webmanifest"><link rel="apple-touch-icon" href="simge-180.png"><link rel="icon" href="simge-180.png"><title>DK540</title>
 <script>// Yeni dosya yüklendiyse sayfayı kendiliğinden yeniler. Dosyanın başındaki damga (meta "surum") sunucudakiyle karşılaştırılır.
 // Kullanılmaya başlandıysa yarım kalan iş gitmesin diye sorar.
@@ -55,8 +55,8 @@ input[type=range]{width:100%;height:32px;accent-color:var(--teal)}output{text-al
 #cbig{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;border:0;padding:16px;background:var(--bg);color:var(--ink);box-sizing:border-box}#cbig[open]{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}#cx{position:absolute;right:14px;top:14px;min-height:48px;padding:0 20px;font-size:17px;font-weight:700}#cf{width:100%}#cf svg{display:block;width:100%;max-height:70vh;max-height:70dvh;margin:auto}#ci{margin:0;font-size:18px;line-height:1.45;text-align:center;min-height:3em;max-width:34em}#cf [data-e]{cursor:pointer}
 .cb{display:flex;gap:8px;align-items:center;min-height:40px;font-size:15px}.cb input{width:20px;height:20px;accent-color:var(--teal)}
 #ta .seg{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}#ta .seg button{flex:1;padding:0 6px;white-space:nowrap;font-size:15px}
-#mm{width:84px;text-align:center;font:inherit;font-weight:700;color:inherit;min-height:44px;border-radius:8px;border:1px solid var(--line);background:var(--bg)}
-#st{margin:10px 0 0;min-height:4.4em;font-size:16px}#st b{display:block;color:var(--hot);font-size:14px}
+#ta #yon button{font-size:14px}#ta .seg{margin-top:6px}#mm{width:84px;text-align:center;font:inherit;font-weight:700;color:inherit;min-height:44px;border-radius:8px;border:1px solid var(--line);background:var(--bg)}
+#st{margin:8px 0 0;min-height:98px;font-size:16px}#st b{display:block;color:var(--hot);font-size:14px}
 #dots{display:flex;gap:5px;margin-top:8px}#dots i{flex:1;height:6px;border-radius:3px;background:var(--line)}#dots i.on{background:var(--hot)}
 #fl{position:absolute;left:0;top:0;background:#ffd21a;color:#111;border-radius:6px;padding:1px 7px;font-size:14px;font-weight:700;pointer-events:none}
 .hid{display:none!important}
@@ -133,7 +133,7 @@ body.ops.srv #srv{display:flex;flex-direction:column}#stb{display:grid;grid-temp
 /* Parça: bilgi alanı modelin üstüne biner, dokununca görüntü yer değiştirmez */
 @media(max-width:799px){body.par:not(.ops) #pan{position:fixed;left:0;right:0;bottom:0;z-index:5;height:auto!important;max-height:46vh!important;padding-bottom:26px;border-radius:16px 16px 0 0;box-shadow:0 -4px 16px #0003}body.par:not(.ops) #sel{margin-top:4px!important}.par #tilt{top:62px;bottom:auto!important}.par #toast{bottom:auto!important;top:172px;z-index:6}}
 /* iPhone'un kavisli köşesinden uzakta, saydam */
-#tilt{right:26px;bottom:46px}.set:not(.par) #tilt{right:10px;bottom:12px}#tilt button{background:light-dark(#ffffff59,#14181a66);border-color:light-dark(#14181a59,#eef2f359);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+#tilt{right:26px;bottom:46px}.set:not(.par) #tilt{right:10px;bottom:12px}#tilt button{background:light-dark(#ffffff59,#14181a66);border-color:light-dark(#14181a59,#eef2f359)}
 /* üst bant koyu haki, altındaki ikinci bant her sayfada aynı açık haki */
 :root{--b2:light-dark(#cdd3a8,#3b4226);--b2y:light-dark(#2c3216,#f1f3e4);--b2c:light-dark(#8b9463,#7d8659);--b2d:light-dark(#f4f6e8,#2a3019);--b2a:light-dark(#4a512a,#e6eac9);--b2ay:light-dark(#fff,#2c3216)}header,#tabs,#otop,#otb,#stb,#hust{background:var(--b2)!important;color:var(--b2y)}header{border-bottom:0!important}#tabs{border-bottom:0!important;padding:0 14px 8px!important}
 #views button,#ayb,#tabs button,#otb button,#stb button,#hust button,#ops #oyeni,#ops #omk{background:var(--b2d);color:var(--b2y);border-color:var(--b2c)}#ops #omk option{background:var(--pan);color:var(--ink)}
@@ -162,7 +162,8 @@ body.ops.srv #srv{display:flex;flex-direction:column}#stb{display:grid;grid-temp
  </section>
  <section id="ta" class="hid">
   <div class="seg" id="ax"><button data-a="X">X gönye</button><button data-a="Y">Y gönye</button></div>
-  <div class="seg" style="align-items:center"><button id="dn" aria-label="Azalt">−</button><input id="mm" inputmode="decimal" aria-label="Ayar miktarı, mm" value="0,50"><span id="yn" style="white-space:nowrap">mm ileri</span><button id="upb" aria-label="Artır">+</button><button id="play" class="pri" style="flex:2">Oynat</button></div>
+  <div class="seg" id="yon"><button data-w="1">İleri, çerçeve büyür</button><button data-w="-1">Geri, çerçeve küçülür</button></div>
+  <div class="seg" style="align-items:center"><button id="dn" aria-label="Azalt">−</button><input id="mm" inputmode="decimal" aria-label="Ayar miktarı, mm" value="0,50"><span id="yn" style="white-space:nowrap">mm</span><button id="upb" aria-label="Artır">+</button><button id="play" class="pri" style="flex:2">Oynat</button></div>
   <div id="dots"></div><p id="st" aria-live="polite"></p>
   <div class="seg"><button id="prev">Önceki adım</button><button id="next">Sonraki adım</button></div>
  </section>
@@ -178,7 +179,7 @@ body.ops.srv #srv{display:flex;flex-direction:column}#stb{display:grid;grid-temp
  <section id="tg" class="hid">
   <div class="chk" id="layers"></div>
   <div class="act"><button id="undo">Geri getir</button><button id="all">Tümünü getir</button></div>
-  <p class="nt" id="gm"></p><ul id="gone"></ul><div class="act"><button onclick="const p=this.parentNode.nextElementSibling;p.textContent='Bakılıyor…';yenileBak().then(t=>p.textContent=t)">Yeni sürüm var mı?</button></div><p class="nt">Sürüm 43</p></section>
+  <p class="nt" id="gm"></p><ul id="gone"></ul><div class="act"><button onclick="const p=this.parentNode.nextElementSibling;p.textContent='Bakılıyor…';yenileBak().then(t=>p.textContent=t)">Yeni sürüm var mı?</button></div><p class="nt">Sürüm 44</p><p class="nt" id="hatam"></p></section>
 </div>
 <script>/**
  * @license
@@ -1519,15 +1520,16 @@ function start(){
   const to=c.clone().add(v.multiplyScalar(Math.max(1,1/cam.aspect)*.66));fly={t:performance.now(),ms:calm?1:600,p0:cam.position.clone(),c0:ctl.target.clone(),p1:to,c1:c};go(0,false);ui()}
  const upTo=n=>{const c={...S0};for(let i=0;i<n;i++)for(const k of an.L[i][3])Object.assign(c,k);return c};
  // n. adımı baştan oynat
- function go(n,play){an.step=n;an.cur=upTo(n);an.seq=an.L[n][3].map(k=>({...k}));an.t=0;an.from=null;an.play=play;an.wait=0;for(const x of an.P)x.m.material=(x.k===an.L[n][2]||(an.L[n][2]==='u'&&x.k==='n'))?hot:mat;if(calm){for(const k of an.seq)Object.assign(an.cur,k);an.seq=[]}pose();txt()}
+ function go(n,play){an.step=n;an.cur=upTo(n);an.seq=an.L[n][3].map(k=>({...k}));an.t=0;an.from=null;an.play=play;an.wait=0;for(const x of an.P)x.m.material=(x.k===an.L[n][2]||(an.L[n][2]==='u'&&x.k==='n'))?hot:mat;pose();txt()}
  function txt(){const l=an.L[an.step];$('st').innerHTML='';const b=document.createElement('b');b.textContent=`Adım ${an.step+1} / ${an.L.length}: ${l[0]}`;$('st').append(b,l[1]);$('dots').innerHTML=an.L.map((_,i)=>`<i class="${i<=an.step?'on':''}"></i>`).join('');$('play').textContent=an.play?'Durdur':'Oynat';$('prev').disabled=!an.step;$('next').disabled=an.step===an.L.length-1;if(mini&&mini.cb)mini.cb(an.step)}
- function ui(){for(const b of $('ax').children)b.classList.toggle('on',b.dataset.a===aAx);$('yn').textContent=aW<0?'mm geri':'mm ileri'}
+ function ui(){for(const b of $('ax').children)b.classList.toggle('on',b.dataset.a===aAx);for(const b of $('yon').children){const o=+b.dataset.w===aW;b.classList.toggle('on',o);b.setAttribute('aria-pressed',o)}if(document.activeElement!==$('mm'))$('mm').value=nf(aMM,2)}
  function pose(){const c=an.cur,D=aMM*BIG/1000,V=(x,d,y)=>{x.e.position.copy(x.c).addScaledVector(an.dir,d);x.e.position.y+=y||0},ang=aMM/PITCH*Math.PI*2;
   for(const x of an.P){if(x.k==='g')V(x,c.g*D);else if(x.k==='b'){V(x,c.g*D,c.b*.003);x.e.rotation.y=c.b*Math.PI*1.5}else if(x.k==='u'){V(x,c.u*D);x.e.rotation[an.q?'z':'x']=c.u*ang*an.sg}else{V(x,-c.n*.004);x.e.rotation[an.q?'z':'x']=-c.n*Math.PI*an.sg}}
   const a=c.u*D,b=c.g*D,w=Math.max(.0002,b-a);for(const m of an.bl){m.visible=c.f>.02&&w>.0003;m.scale.setComponent(an.q,w*.96);m.position.setComponent(an.q,an.face+an.sg*(a+w/2));m.position.y=an.P[0].c.y+.034+(1-c.f)*.06}
   dirty=1}
  function tick(dt){if(!an||fly)return;if(!an.seq.length){if(an.play){an.wait+=dt;if(an.wait>1700){if(an.step<an.L.length-1)go(an.step+1,true);else if(mini)go(0,true);else{an.play=false;txt()}}}return}
   if(!an.from){an.from={...an.cur};an.t=0}an.t+=dt/950;const k=Math.min(1,an.t),e=k*k*(3-2*k);for(const i in an.seq[0])an.cur[i]=an.from[i]+(an.seq[0][i]-an.from[i])*e;if(k>=1){an.seq.shift();an.from=null}pose()}
+ $('yon').onclick=e=>{const w=+e.target.dataset.w;if(!w||w===aW||!an)return;aW=w;an.L=steps();ui();go(0,an.play)};
  $('ax').onclick=e=>{const d=e.target.dataset;if(d.a){aAx=d.a;adj()}};
  const setMM=(v,w)=>{aMM=Math.min(1.5,Math.max(.05,Math.round(v*100)/100||.05));if(w)$('mm').value=nf(aMM,2);an.L=steps();go(0,false)};
  $('mm').onchange=()=>setMM(parseFloat($('mm').value.replace(',','.')),1);$('dn').onclick=()=>setMM(aMM-.05,1);$('upb').onclick=()=>setMM(aMM+.05,1);
@@ -1536,14 +1538,14 @@ function start(){
  const AX=['x','y1','y2'],goal={};const mv=()=>{Z=null;G.K.o.position.z=(2000-$('x').value)/1000;G.B.o.position.x=-(1900-$('y1').value)/1000;G.D.o.position.x=-(1900-$('y2').value)/1000;for(const i of AX)$(i).closest('.ax').querySelector('output').textContent=$(i).value+' mm';drawMap();dirty=1};
  for(const i of AX)$(i).oninput=()=>{delete goal[i];mv()};
  $('tm').addEventListener('click',e=>{const s=e.target.dataset.s;if(!s)return;const[i,d]=s.split(',');delete goal[i];$(i).value=+$(i).value+ +d;mv()});
- const run=f=>{for(const i of AX){goal[i]=f?+$(i).max:0;if(calm){$(i).value=goal[i];delete goal[i]}}mv()};$('shut').onclick=()=>run(0);$('open').onclick=()=>run(1);
+ const run=f=>{for(const i of AX){goal[i]=f?+$(i).max:0;}mv()};$('shut').onclick=()=>run(0);$('open').onclick=()=>run(1);
  // plaka ve kılavuz: seçili kafa, Tümü'nde dört kafa birlikte. Kılavuz yalnız plaka tam gerideyken kalkar
  const heads=()=>[...'ABCD'];
  function pkUI(){const v=o=>o.A,a=v(PL),b=v(KL),O={pl:PL,kl:KL,...CP};for(const e of $('tm').querySelectorAll('.hr')){const i=e.dataset.i,x=O[i].A,t=PK.A[{pl:'p',kl:'k'}[i]||i];e.querySelector('output').textContent=Math.round(i==='cs'?x*Math.SQRT2:i==='cu'?56-x:x)+' mm';for(const q of e.querySelectorAll('button')){const d=+q.dataset.p.split(',')[1],on=d===t||i==='cu'&&d===56&&t===8;q.classList.toggle('on',on);q.setAttribute('aria-pressed',on)}}
   const c=v(RN),ga=(2+(a-2*c)/Math.SQRT2).toFixed(1).replace('.',',').replace(',0','');for(const e of $('md').children)if(e.dataset.r)e.classList.toggle('on',(e.dataset.r==='1')===renk);
   $('pn').textContent=`Bıçaklar arası ${ga} mm. `+(b>0?'Kılavuz yukarıda. Plaka ileri gelirken önce kılavuz iner.':c>=RS?'Renk pistonları kapandı, hareketli tablalar yanaştı.':a>=PS?'Plaka geride, kılavuz kalkabilir.':renk?'Plaka kapanınca renk pistonları tablaları yanaştırır.':'Renk pistonları devrede değil, kaynak kalınlığı 2 mm.')}
  function setPK(i,v){for(const h of heads()){const g=PK[h];if(i==='pl'){g.p=v;if(v<PS)g.k=0}else if(i==='kl'){g.k=v;if(v>0)g.p=PS}else g[i]=i==='cu'&&v>8&&g.se&&CU[h]<=8?8:v}pkUI();dirty=1}
- function runPK(dt){if(an)return;let any=0;for(const h in PK){const g=PK[h],to=(c,t,s)=>calm||Math.abs(t-c)<=s?t:c+Math.sign(t-c)*s;let q=0;for(const i in CP)if(CP[i][h]!==g[i]){CP[i][h]=to(CP[i][h],g[i],dt*CM[i]/900);q=1}if(q){plate(h);any=1;q=0}const rt=renk&&g.p===0&&PL[h]===0&&KL[h]===0?RS:0;if(RN[h]!==rt&&(rt||RN[h])){RN[h]=to(RN[h],rt,dt*.0025);plate(h);any=1;continue}
+ function runPK(dt){if(an)return;let any=0;for(const h in PK){const g=PK[h],to=(c,t,s)=>Math.abs(t-c)<=s?t:c+Math.sign(t-c)*s;let q=0;for(const i in CP)if(CP[i][h]!==g[i]){CP[i][h]=to(CP[i][h],g[i],dt*CM[i]/900);q=1}if(q){plate(h);any=1;q=0}const rt=renk&&g.p===0&&PL[h]===0&&KL[h]===0?RS:0;if(RN[h]!==rt&&(rt||RN[h])){RN[h]=to(RN[h],rt,dt*.0025);plate(h);any=1;continue}
    if(PL[h]!==g.p&&KL[h]===0){PL[h]=to(PL[h],g.p,dt*.045);q=1}else if(PL[h]!==g.p||(KL[h]!==g.k&&(PL[h]===PS||g.k<KL[h]))){KL[h]=to(KL[h],PL[h]!==g.p?0:g.k,dt*.1);q=1}
    if(q){plate(h);any=1}}if(any){dirty=1;pkUI()}}
  $('tm').addEventListener('click',e=>{const s=e.target.dataset.p;if(!s)return;const[i,v]=s.split(',');sirDur();setPK(i,+v);bak(i)});
@@ -1582,10 +1584,18 @@ function start(){
  let boy='',mini=null;const size=()=>{if(mini&&!document.body.classList.contains('ops'))return miniOff();const w=mini?mini.w:box.clientWidth,h=mini?mini.hh:box.clientHeight;if(!w||!h)return;/* boy değişmediyse tuvali silme; değiştiyse aynı anda çiz ki boş kare görünmesin */const yeni=w+'x'+h!==boy;if(yeni){boy=w+'x'+h;ren.setSize(w,h)}/* alan değişince makina ekrana göre aynı oranda kalsın */const kl=document.body.classList;cam.zoom=an?1:Math.min(2.4,Math.min(1,w/h*1.15)/fitA)*(mini?1.08:kl.contains('hrk')?1.12:kl.contains('bos')?1.18:kl.contains('har')?(view==='T'?1.3:1.1):1);cam.aspect=w/h;cam.updateProjectionMatrix();if(yeni)ren.render(scene,cam);dirty=1};
  size();const ro=new ResizeObserver(size);ro.observe(box);
  mv();vis();paint();pick([]);show('T');if(fly){cam.position.copy(fly.p1);ctl.target.copy(fly.c1);fly=null;ctl.update()}list();$('load').remove();setTimeout(()=>window.dkOps&&window.dkOps.mini());
- let pt=performance.now();(function loop(now){requestAnimationFrame(loop);now=now||performance.now();if(mini&&!document.body.classList.contains('ops'))miniOff();if(mini&&miniGor())miniAdim(now);else if(document.body.classList.contains('ops')){pt=now;if(an&&an.play){an.play=false;txt()}dirty=1;return}const gs=now-pt,dt=Math.min(60,gs);pt=now;
+ let pt=performance.now();const hataYaz=(y,e)=>{const t=y+': '+String(e&&e.message||e).slice(0,120);if(hataYaz.s===t)return;hataYaz.s=t;put('dk540-hata',t);hataGor()},hataGor=()=>{const e=$('hatam');if(e)e.textContent=get('dk540-hata','')?'Son sorun: '+get('dk540-hata',''):''};
+ hataGor();
+ // saat olarak yalnız performance.now kullanılır: iPhone uykudan uyanınca kare zamanı ile kayabiliyor
+ (function loop(){requestAnimationFrame(loop);try{kare(performance.now())}catch(e){hataYaz('çizim',e);fly=null;dirty=1}})();
+ function kare(now){if(mini&&!document.body.classList.contains('ops'))miniOff();if(mini&&miniGor())miniAdim(now);else if(document.body.classList.contains('ops')){pt=now;if(an&&an.play){an.play=false;txt()}dirty=1;return}const gs=now-pt,dt=Math.max(0,Math.min(60,gs));pt=now;
   for(const i of AX)if(i in goal){const v=+$(i).value,s=Math.sign(goal[i]-v)*Math.max(10,Math.round(dt*.08)*10);const n=Math.abs(goal[i]-v)<=Math.abs(s)?goal[i]:v+s;$(i).value=n;if(n===goal[i])delete goal[i];mv()}
-  if(fly){const k=Math.min(1,(now-fly.t)/(fly.ms||600)),e=k*k*(3-2*k);cam.position.lerpVectors(fly.p0,fly.p1,Math.max(0,e));ctl.target.lerpVectors(fly.c0,fly.c1,Math.max(0,e));if(k>=1)fly=null;ctl.update();dirty=1}
-  runPK(Math.min(400,gs));step2();if(tilt)spin(0,tilt*dt*.13);tick(dt);if(dirty){dirty=0;ren.render(scene,cam);if(mini){miniCiz();return}labels();const sx=m=>V.copy(m.position).applyMatrix4(an.root.matrixWorld).project(cam).x,m=an&&(sx(an.bl[0])<sx(an.bl[1])?an.bl[0]:an.bl[1]);$('map').style.width=an?'84px':'';$('fl').classList.toggle('hid',!m||!m.visible);if(m&&m.visible){$('fl').textContent=nf(aMM,2)+' mm sentil';place($('fl'),m.position.x,m.position.y+.05,m.position.z,an.root)}}})();
+  if(fly){const k=Math.min(1,Math.max(0,(now-fly.t)/(fly.ms||600))),e=k*k*(3-2*k);cam.position.lerpVectors(fly.p0,fly.p1,Math.max(0,e));ctl.target.lerpVectors(fly.c0,fly.c1,Math.max(0,e));if(k>=1)fly=null;ctl.update();dirty=1}
+  if(an&&!document.body.classList.contains('ops')&&!mini&&document.body.classList.contains('hrk'))adjOff();runPK(Math.max(0,Math.min(400,gs)));step2();if(tilt)spin(0,tilt*dt*.13);tick(dt);if(dirty){dirty=0;ren.render(scene,cam);if(mini){miniCiz();return}labels();const sx=m=>V.copy(m.position).applyMatrix4(an.root.matrixWorld).project(cam).x,m=an&&(sx(an.bl[0])<sx(an.bl[1])?an.bl[0]:an.bl[1]);$('map').style.width=an?'84px':'';$('fl').classList.toggle('hid',!m||!m.visible);if(m&&m.visible){$('fl').textContent=nf(aMM,2)+' mm sentil';place($('fl'),m.position.x,m.position.y+.05,m.position.z,an.root)}}}
+ // iPhone arka planda çizim belleğini boşaltırsa: geri gelince yeniden çiz, gelmezse sayfayı yenile
+ ren.domElement.addEventListener('webglcontextlost',()=>{hataYaz('ekran kartı','bellek boşaltıldı');const dene=()=>{if(document.hidden){setTimeout(dene,800);return}if(ren.getContext().isContextLost())location.reload()};setTimeout(dene,2500)});
+ ren.domElement.addEventListener('webglcontextrestored',()=>{boy='';for(const h in PK)plate(h);size();dirty=1});
+ for(const o of['visibilitychange','pageshow'])addEventListener(o,()=>{pt=performance.now();dirty=1});document.addEventListener('visibilitychange',()=>{pt=performance.now();dirty=1});
  // işlemlerden gelen öneri: ilgili gönyeyi 3D'de aç ve oynat
  // İşlemler sayfasındaki canlı küçük 3D: aynı sahne çizilir, sayfadaki tuvale kopyalanır
  const miniBit=()=>{if(fly){cam.position.copy(fly.p1);ctl.target.copy(fly.c1);fly=null;ctl.update()}dirty=1};
@@ -2087,7 +2097,7 @@ y(){const b=rd('dk540-ai',0);return`${yd?geri('Sohbete dön','s'):fid?geri('Arı
  <details><summary>Konuyu unutur mu?</summary><p>Aynı sohbette unutmaz. Her mesajda konuşmanın devamı ve servis kayıtları birlikte gider. “Düzeldi, kaydet” ile yazdığın iş sonraki sohbetlere de eklenir.</p></details>
  <details><summary>Neler gönderilir?</summary><p>Yazdıkların ve servis kayıtlarında yapılan işler. Makinayı “Aktif” yaptıysan ölçü ve ayarları da gider. Müşteri adı ve seri no eklenmez. Google, ücretsiz kullanımda gönderilenleri kendi ürünlerini geliştirmek için kullanabilir; soruna müşteri adı yazma.</p></details>
  <details><summary>Anahtarım güvende mi?</summary><p>Yalnız bu telefonda saklanır, Google’dan başka yere gönderilmez. Kimseyle paylaşma, GitHub’a yazma. Arkadaşların kendi anahtarını alsın.</p></details>
- <details><summary>Her dediğine güvenebilir miyim?</summary><p>Hayır, yanılabilir. Sentil ve ofset hesabını ona yaptırma; onu İşlemler hesaplar.</p></details>${b?'<button class="sg" data-kes="1">Bağlantıyı kapat (anahtarı siler)</button>':''}<p class="nt">Sürüm 43</p>`},
+ <details><summary>Her dediğine güvenebilir miyim?</summary><p>Hayır, yanılabilir. Sentil ve ofset hesabını ona yaptırma; onu İşlemler hesaplar.</p></details>${b?'<button class="sg" data-kes="1">Bağlantıyı kapat (anahtarı siler)</button>':''}<p class="nt">Sürüm 44</p>`},
 s(){const f=bul(fid);return`<div class="sust"><div class="sbas">${fid?geri('Arızaya dön','f'):''}<h2>Yapay zekaya sor</h2><button class="sg" data-yeni="1" id="syeni">Yeni sohbet</button></div>${O.M()?O.anahtar(1):''}</div><div id="cl" class="cl" role="log" aria-live="polite"></div><p class="res" id="smsg" role="status"></p>
  <div class="yaz"><div class="two" id="shiz"><button data-hiz="Denedim, düzelmedi.">Denedim, düzelmedi</button><button data-git="b">Düzeldi, kaydet</button></div><div class="ysat"><textarea id="st" rows="2" maxlength="1200" aria-label="Mesajın">${esc(soru)}</textarea><button class="pri" id="sgon"></button></div><div class="sbas"><button class="sg" data-kop="1">Soruyu kopyala</button><button class="sg" data-git="y">Nasıl çalışır?</button></div></div>`}
 };
