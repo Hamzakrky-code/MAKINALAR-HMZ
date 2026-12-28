@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="tr"><head><meta charset="utf-8"><meta name="surum" content="1798453263"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="tr"><head><meta charset="utf-8"><meta name="surum" content="1798479095"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="DK540"><meta name="theme-color" content="#5a6135"><link rel="manifest" href="dk540.webmanifest"><link rel="apple-touch-icon" href="simge-180.png"><link rel="icon" href="simge-180.png"><title>DK540</title>
 <script>// Yeni dosya yüklendiyse sayfayı kendiliğinden yeniler. Dosyanın başındaki damga (meta "surum") sunucudakiyle karşılaştırılır.
 // Kullanılmaya başlandıysa yarım kalan iş gitmesin diye sorar.
@@ -179,7 +179,7 @@ body.ops.srv #srv{display:flex;flex-direction:column}#stb{display:grid;grid-temp
  <section id="tg" class="hid">
   <div class="chk" id="layers"></div>
   <div class="act"><button id="undo">Geri getir</button><button id="all">Tümünü getir</button></div>
-  <p class="nt" id="gm"></p><ul id="gone"></ul><div class="act"><button onclick="const p=this.parentNode.nextElementSibling;p.textContent='Bakılıyor…';yenileBak().then(t=>p.textContent=t)">Yeni sürüm var mı?</button></div><p class="nt">Sürüm 48</p><p class="nt" id="hatam"></p></section>
+  <p class="nt" id="gm"></p><ul id="gone"></ul><div class="act"><button onclick="const p=this.parentNode.nextElementSibling;p.textContent='Bakılıyor…';yenileBak().then(t=>p.textContent=t)">Yeni sürüm var mı?</button></div><p class="nt">Sürüm 49</p><p class="nt" id="hatam"></p></section>
 </div>
 <script>/**
  * @license
@@ -1584,18 +1584,24 @@ function start(){
  let boy='',mini=null;const size=()=>{if(mini&&!document.body.classList.contains('ops'))return miniOff();const w=mini?mini.w:box.clientWidth,h=mini?mini.hh:box.clientHeight;if(!w||!h)return;/* boy değişmediyse tuvali silme; değiştiyse aynı anda çiz ki boş kare görünmesin */const yeni=w+'x'+h!==boy;if(yeni){boy=w+'x'+h;ren.setSize(w,h)}/* alan değişince makina ekrana göre aynı oranda kalsın */const kl=document.body.classList;cam.zoom=an?1:Math.min(2.4,Math.min(1,w/h*1.15)/fitA)*(mini?1.08:kl.contains('hrk')?1.12:kl.contains('bos')?1.18:kl.contains('har')?(view==='T'?1.3:1.1):1);cam.aspect=w/h;cam.updateProjectionMatrix();if(yeni)ren.render(scene,cam);dirty=1};
  size();const ro=new ResizeObserver(size);ro.observe(box);
  mv();vis();paint();pick([]);show('T');if(fly){cam.position.copy(fly.p1);ctl.target.copy(fly.c1);fly=null;ctl.update()}list();$('load').remove();setTimeout(()=>window.dkOps&&window.dkOps.mini());
- let pt=performance.now();const hataYaz=(y,e)=>{const t=y+': '+String(e&&e.message||e).slice(0,120);if(hataYaz.s===t)return;hataYaz.s=t;put('dk540-hata',t);hataGor()},hataGor=()=>{const e=$('hatam');if(e)e.textContent=get('dk540-hata','')?'Son sorun: '+get('dk540-hata',''):''};
+ let pt=performance.now();const hataYaz=(y,e)=>{const t=y+': '+String(e&&e.message||e).slice(0,120);if(hataYaz.s===t)return;hataYaz.s=t;put('dk540-hata',t);hataGor()},hataGor=()=>{const e=$('hatam');if(e)e.textContent=[get('dk540-kare','')&&'Son hareket: '+get('dk540-kare',''),get('dk540-hata','')&&'Son sorun: '+get('dk540-hata','')].filter(Boolean).join('. ')};
  hataGor();
  // saat olarak yalnız performance.now kullanılır: iPhone uykudan uyanınca kare zamanı ile kayabiliyor
- (function loop(){requestAnimationFrame(loop);try{kare(performance.now())}catch(e){hataYaz('çizim',e);fly=null;dirty=1}})();
+ let sonK2=performance.now(),nK=0,nC=0,rafN=0,hsN=0;const cizK=()=>{nC++;ren.render(scene,cam)},don=n=>{sonK2=performance.now();nK++;try{kare(n)}catch(e){hataYaz('çizim',e);fly=null;/* hata olsa da görüntü donmasın */try{cizK()}catch(_){}dirty=1}};
+ let sonRaf=performance.now(),bekT=0;const dongu=k=>{if(k!==rafN)return;requestAnimationFrame(()=>dongu(k));sonRaf=performance.now();don(sonRaf)};dongu(rafN);
+ // iPhone bazen kare isteğini kesiyor: rakam değişir, görüntü donar. Bekçi durduğunu görünce kendisi çizer ve döngüyü yeniden başlatır
+ setInterval(()=>{if(document.hidden||performance.now()-sonK2<250)return;const s=performance.now();if(s-sonRaf>1500&&s-bekT>1500){bekT=s;hataYaz('görüntü','çizim döngüsü durmuştu, yeniden başlatıldı');const k=++rafN;requestAnimationFrame(()=>dongu(k))}don(performance.now())},40);
+ // her hareketten sonra kaç kare çizildiği yazılır; hiç çizilmediyse sebebi kaydedilir, tuval yenilenir
+ const izle2=()=>{const a=nC,k=nK,no=++hsN;ren.domElement.style.opacity=no%2?'.999':'1';setTimeout(()=>{if(no!==hsN||document.hidden)return;const c=nC-a,kayip=ren.getContext().isContextLost();put('dk540-kare',`${c} kare çizildi`);if(!c||kayip){hataYaz('hareket',kayip?'ekran kartı belleği boşalmış':`çizilmedi (döngü ${nK-k}, ayar ${an?1:0}, küçük ${mini?1:0})`);if(kayip)location.reload();else{boy='';size()}}hataGor()},900)};
+ $('tm').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&(b.dataset.p||b.dataset.s||b.id==='shut'||b.id==='open'||b.id==='co'))izle2()});for(const i of AX)$(i).addEventListener('change',izle2);
  function kare(now){if(mini&&!document.body.classList.contains('ops'))miniOff();if(mini&&miniGor())miniAdim(now);else if(document.body.classList.contains('ops')){pt=now;if(an&&an.play){an.play=false;txt()}dirty=1;return}const gs=now-pt,dt=Math.max(0,Math.min(60,gs));pt=now;
   for(const i of AX)if(i in goal){const v=+$(i).value,s=Math.sign(goal[i]-v)*Math.max(10,Math.round(dt*.08)*10);const n=Math.abs(goal[i]-v)<=Math.abs(s)?goal[i]:v+s;$(i).value=n;if(n===goal[i])delete goal[i];mv()}
   if(fly){const k=Math.min(1,Math.max(0,(now-fly.t)/(fly.ms||600))),e=k*k*(3-2*k);cam.position.lerpVectors(fly.p0,fly.p1,Math.max(0,e));ctl.target.lerpVectors(fly.c0,fly.c1,Math.max(0,e));if(k>=1)fly=null;ctl.update();dirty=1}
-  if(an&&!document.body.classList.contains('ops')&&!mini&&document.body.classList.contains('hrk'))adjOff();runPK(Math.max(0,Math.min(400,gs)));step2();if(tilt)spin(0,tilt*dt*.13);tick(dt);if(dirty){dirty=0;ren.render(scene,cam);if(mini){miniCiz();return}labels();const sx=m=>V.copy(m.position).applyMatrix4(an.root.matrixWorld).project(cam).x,m=an&&(sx(an.bl[0])<sx(an.bl[1])?an.bl[0]:an.bl[1]);$('map').style.width=an?'84px':'';$('fl').classList.toggle('hid',!m||!m.visible);if(m&&m.visible){$('fl').textContent=nf(aMM,2)+' mm sentil';place($('fl'),m.position.x,m.position.y+.05,m.position.z,an.root)}}}
+  if(an&&!document.body.classList.contains('ops')&&!mini&&document.body.classList.contains('hrk'))adjOff();runPK(Math.max(0,Math.min(400,gs)));step2();if(tilt)spin(0,tilt*dt*.13);tick(dt);if(dirty){dirty=0;cizK();if(mini){miniCiz();return}labels();const sx=m=>V.copy(m.position).applyMatrix4(an.root.matrixWorld).project(cam).x,m=an&&(sx(an.bl[0])<sx(an.bl[1])?an.bl[0]:an.bl[1]);$('map').style.width=an?'84px':'';$('fl').classList.toggle('hid',!m||!m.visible);if(m&&m.visible){$('fl').textContent=nf(aMM,2)+' mm sentil';place($('fl'),m.position.x,m.position.y+.05,m.position.z,an.root)}}}
  // iPhone arka planda çizim belleğini boşaltırsa: geri gelince yeniden çiz, gelmezse sayfayı yenile
  ren.domElement.addEventListener('webglcontextlost',()=>{hataYaz('ekran kartı','bellek boşaltıldı');const dene=()=>{if(document.hidden){setTimeout(dene,800);return}if(ren.getContext().isContextLost())location.reload()};setTimeout(dene,2500)});
  ren.domElement.addEventListener('webglcontextrestored',()=>{boy='';for(const h in PK)plate(h);size();dirty=1});
- for(const o of['visibilitychange','pageshow'])addEventListener(o,()=>{pt=performance.now();dirty=1});document.addEventListener('visibilitychange',()=>{pt=performance.now();dirty=1});
+ const uyan=()=>{pt=performance.now();sonRaf=pt;if(!document.hidden){boy='';size()}dirty=1};addEventListener('pageshow',uyan);document.addEventListener('visibilitychange',uyan);
  // işlemlerden gelen öneri: ilgili gönyeyi 3D'de aç ve oynat
  // İşlemler sayfasındaki canlı küçük 3D: aynı sahne çizilir, sayfadaki tuvale kopyalanır
  const miniBit=()=>{if(fly){cam.position.copy(fly.p1);ctl.target.copy(fly.c1);fly=null;ctl.update()}dirty=1};
@@ -2097,7 +2103,7 @@ y(){const b=(rd('dk540-ai',0)&&rd('dk540-gkey',''));return`${yd?geri('Sohbete d�
  <details><summary>Konuyu unutur mu?</summary><p>Aynı sohbette unutmaz. Her mesajda konuşmanın devamı ve servis kayıtları birlikte gider. “Düzeldi, kaydet” ile yazdığın iş sonraki sohbetlere de eklenir.</p></details>
  <details><summary>Neler gönderilir?</summary><p>Yazdıkların ve servis kayıtlarında yapılan işler. Makinayı “Aktif” yaptıysan ölçü ve ayarları da gider. Müşteri adı ve seri no eklenmez. Google, ücretsiz kullanımda gönderilenleri kendi ürünlerini geliştirmek için kullanabilir; soruna müşteri adı yazma. Servis formu eklerken de, kırpıp karaladıktan sonra kalan fotoğraf gider.</p></details>
  <details><summary>Anahtarım güvende mi?</summary><p>Yalnız bu telefonda saklanır, Google’dan başka yere gönderilmez. Kimseyle paylaşma, GitHub’a yazma. Arkadaşların kendi anahtarını alsın.</p></details>
- <details><summary>Her dediğine güvenebilir miyim?</summary><p>Hayır, yanılabilir. Sentil ve ofset hesabını ona yaptırma; onu İşlemler hesaplar.</p></details>${b?'<button class="sg" data-kes="1">Bağlantıyı kapat (anahtarı siler)</button>':''}<p class="nt">Sürüm 48</p>`},
+ <details><summary>Her dediğine güvenebilir miyim?</summary><p>Hayır, yanılabilir. Sentil ve ofset hesabını ona yaptırma; onu İşlemler hesaplar.</p></details>${b?'<button class="sg" data-kes="1">Bağlantıyı kapat (anahtarı siler)</button>':''}<p class="nt">Sürüm 49</p>`},
 s(){const f=bul(fid);return`<div class="sust"><div class="sbas">${fid?geri('Arızaya dön','f'):''}<h2>Yapay zekaya sor</h2><button class="sg" data-yeni="1" id="syeni">Yeni sohbet</button></div>${O.M()?O.anahtar(1):''}</div><div id="cl" class="cl" role="log" aria-live="polite"></div><p class="res" id="smsg" role="status"></p>
  <div class="yaz"><div class="two" id="shiz"><button data-hiz="Denedim, düzelmedi.">Denedim, düzelmedi</button><button data-git="b">Düzeldi, kaydet</button></div><div class="ysat"><textarea id="st" rows="2" maxlength="1200" aria-label="Mesajın">${esc(soru)}</textarea><button class="pri" id="sgon"></button></div><div class="sbas"><button class="sg" data-kop="1">Soruyu kopyala</button><button class="sg" data-git="y">Nasıl çalışır?</button></div></div>`}
 };
